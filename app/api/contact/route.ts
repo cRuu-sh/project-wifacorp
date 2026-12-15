@@ -1,33 +1,18 @@
 import { NextResponse } from 'next/server'
 import { validateContact, type ContactPayload } from '@/lib/contact-validation'
+import { createRateLimiter } from '@/lib/rate-limit'
+import { trustedClientIp } from '@/lib/client-ip'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-// --- Rate limit sederhana (in-memory, per instance) ---
+// --- Rate limit: 5 kiriman / 10 menit per IP tepercaya, memori terbatas ---
 const RATE_LIMIT = 5
 const RATE_WINDOW_MS = 10 * 60 * 1000
-const hits = new Map<string, { count: number; reset: number }>()
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now()
-  if (hits.size > 5000) {
-    for (const [key, v] of hits) if (v.reset <= now) hits.delete(key)
-  }
-  const entry = hits.get(ip)
-  if (!entry || entry.reset <= now) {
-    hits.set(ip, { count: 1, reset: now + RATE_WINDOW_MS })
-    return false
-  }
-  entry.count += 1
-  return entry.count > RATE_LIMIT
-}
-
-function clientIp(req: Request): string {
-  const fwd = req.headers.get('x-forwarded-for')
-  if (fwd) return fwd.split(',')[0].trim()
-  return req.headers.get('x-real-ip') ?? 'unknown'
-}
+const RATE_MAX_ENTRIES = 5000
+const rateLimit = createRateLimiter({ limit: RATE_LIMIT, windowMs: RATE_WINDOW_MS, maxEntries: RATE_MAX_ENTRIES })
+// IP tidak diketahui: semua permintaan seperti itu berbagi satu kuota (konservatif, bukan dilewati).
+const UNKNOWN_IP_KEY = 'ip:unknown'
 
 // --- Pengiriman ---
 const TIMEOUT_MS = 10_000
@@ -92,8 +77,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true })
   }
 
-  if (isRateLimited(clientIp(req))) {
-    return NextResponse.json({ error: 'rateLimited' }, { status: 429 })
+  const ip = trustedClientIp(req.headers)
+  const rl = rateLimit(ip ? `ip:${ip}` : UNKNOWN_IP_KEY)
+  if (rl.limited) {
+    console.warn('[contact] rate_limited')
+    return NextResponse.json(
+      { error: 'rateLimited' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } },
+    )
   }
 
   const { data, errors } = validateContact(body)
