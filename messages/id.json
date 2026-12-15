@@ -64,19 +64,31 @@
       "license": "Lisensi Bisnis"
     },
     "story": {
-        "title": "Perjalanan Kami",
-        "historyTitle": "Sejarah",
-        "historyHighlight": "Kami",
-      "content": "PT WIFACORP Media Nusantara telah berdiri dan melayani Indonesia selama lebih dari 34 tahun. Berawal dari tekad kuat untuk memberikan solusi terbaik, kami terus berkembang menjadi perusahaan multibisnis yang dipercaya oleh berbagai klien besar di seluruh nusantara."
+      "title": "Perjalanan Kami",
+      "intro": "<brand>WIFACORP</brand> telah berdiri sejak tahun 1992. Perusahaan kami beroperasi di beberapa sektor bisnis, termasuk pengadaan barang dan jasa konstruksi, serta aktif terlibat dalam sektor kesehatan. Dengan pengalaman lebih dari tiga dekade, kami berkomitmen untuk memberikan solusi terbaik bagi mitra kami.",
+      "clients": "Beberapa mitra bisnis WIFACORP antara lain PT. Timah Tbk, PT. DAK, PT. Angkasa Pura II, PT. Bakti Timah Medika, Pemerintah Daerah Kota Pangkalpinang, Kantor Pelayanan Pajak Bangka dan Pangkalpinang, Badan Karantina Pertanian Pangkalpinang, Kantor Pelayanan Bea dan Cukai Kota Pangkalpinang, serta Pemerintah Provinsi Kepulauan Bangka Belitung.",
+      "historyTitle": "Sejarah",
+      "historyHighlight": "Kami",
+      "timeline": {
+        "y1992": "PT. Andika Karya Sejahtera telah berdiri sejak tahun 1992 dengan nama CV. Andika. Perusahaan ini bergerak di bidang pengadaan barang dan jasa konstruksi.",
+        "y1999": "CV. Ilham Nusantara didirikan pada tahun 1999. Perusahaan ini bergerak di bidang pengadaan barang dan jasa konstruksi.",
+        "y2008": "CV. Andika berganti nama menjadi PT. Andika Karya Sejahtera dengan Akta Notaris yang dikeluarkan oleh Amorawati, S.H., Nomor 14, tertanggal 19 Januari 2008.",
+        "y2024": "PT. WIFA Medistra Nusantara didirikan pada tahun 2024 dan beroperasi di sektor kesehatan."
+      }
     },
     "visionMission": {
       "visionTitle": "Visi",
-      "vision": "Menjadi perusahaan multibisnis terkemuka di Indonesia yang memberikan dampak positif bagi masyarakat dan lingkungan.",
+      "visionItems": {
+        "integrity": "Integritas",
+        "responsibility": "Tanggung Jawab",
+        "sustainability": "Keberlanjutan",
+        "innovation": "Inovasi"
+      },
       "missionTitle": "Misi",
-      "mission1": "Menghadirkan produk dan layanan berkualitas tinggi yang memenuhi kebutuhan pelanggan.",
-      "mission2": "Membangun kemitraan strategis yang saling menguntungkan.",
-      "mission3": "Mendorong inovasi dan pengembangan sumber daya manusia secara berkelanjutan.",
-      "mission4": "Berkontribusi aktif terhadap pembangunan ekonomi dan sosial di Indonesia."
+      "mission1": "Menyediakan produk andal berkualitas tinggi dan harga kompetitif.",
+      "mission2": "Membangun kemitraan berkelanjutan dengan menjunjung tinggi kredibilitas.",
+      "mission3": "Meningkatkan produktivitas SDM melalui pengembangan kompetensi karyawan.",
+      "mission4": "Mendorong inovasi berkelanjutan pada cara kerja, produk, dan layanan agar tetap relevan dengan kebutuhan klien."
     },
     "value": {
       "title": "Nilai-Nilai Kami",
@@ -91,11 +103,19 @@
     },
     "team": {
       "title": "Tim Kami",
-      "subtitle": "Digerakkan oleh profesional berpengalaman yang berdedikasi."
+      "subtitle": "Digerakkan oleh profesional berpengalaman yang berdedikasi.",
+      "units": {
+        "andika": "Divisi Konstruksi & Pengadaan Barang",
+        "ilham": "Divisi Konstruksi & Perdagangan Umum",
+        "medistra": "Divisi Kesehatan"
+      },
+      "comingSoon": "Profil jajaran manajemen segera hadir"
     },
     "license": {
       "title": "Lisensi Bisnis",
-      "subtitle": "Beroperasi dengan legalitas penuh dan bersertifikat resmi."
+      "subtitle": "Beroperasi dengan legalitas penuh melalui entitas bisnis yang terdaftar secara resmi.",
+      "deed": "Akta Pendirian",
+      "nib": "Nomor Induk Berusaha (NIB)"
     }
   },
   "Business": {
@@ -136,18 +156,7 @@
   },
   "Work": {
     "title": "Karir WIFA",
-    "heroTitle": "Work History",
-    "historyTitle": "Riwayat Pekerjaan",
-    "projectLabel": "Project",
-    "noData": "Data Tidak Ditemukan..",
-    "viewDatabase": "View Full Project Database",
-    "searchPlaceholder": "Cari proyek atau klien...",
-    "allYears": "Semua Tahun",
-    "year": "Tahun",
-    "found": "data proyek ditemukan",
-    "close": "Tutup",
-    "company": "Perusahaan",
-    "location": "Lokasi"
+    "heroTitle": "Work History"
   },
   "Partners": {
     "title": "Mitra",

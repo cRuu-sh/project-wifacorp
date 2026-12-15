@@ -65,18 +65,30 @@
     },
     "story": {
       "title": "Our Journey",
+      "intro": "<brand>WIFACORP</brand> has been operating since 1992. Our companies work across several business sectors, including the procurement of goods and construction services, and are actively involved in healthcare. With more than three decades of experience, we are committed to delivering the best solutions for our partners.",
+      "clients": "WIFACORP's business partners include PT. Timah Tbk, PT. DAK, PT. Angkasa Pura II, PT. Bakti Timah Medika, the Pangkalpinang City Government, the Bangka and Pangkalpinang Tax Service Offices, the Pangkalpinang Agricultural Quarantine Agency, the Pangkalpinang Customs and Excise Office, and the Bangka Belitung Islands Provincial Government.",
       "historyTitle": "Our",
       "historyHighlight": "History",
-      "content": "PT WIFACORP Media Nusantara has been serving Indonesia for over 34 years. Starting with a strong determination to provide the best solutions, we have grown into a trusted multi-business company by major clients across the archipelago."
+      "timeline": {
+        "y1992": "PT. Andika Karya Sejahtera was founded in 1992 as CV. Andika, engaged in the procurement of goods and construction services.",
+        "y1999": "CV. Ilham Nusantara was established in 1999, engaged in the procurement of goods and construction services.",
+        "y2008": "CV. Andika was renamed PT. Andika Karya Sejahtera by Notarial Deed No. 14 issued by Amorawati, S.H., dated 19 January 2008.",
+        "y2024": "PT. WIFA Medistra Nusantara was established in 2024 and operates in the healthcare sector."
+      }
     },
     "visionMission": {
       "visionTitle": "Vision",
-      "vision": "To become a leading multi-business company in Indonesia that creates a positive impact for society and the environment.",
+      "visionItems": {
+        "integrity": "Integrity",
+        "responsibility": "Responsibility",
+        "sustainability": "Sustainability",
+        "innovation": "Innovation"
+      },
       "missionTitle": "Mission",
-      "mission1": "Delivering high-quality products and services that meet customer needs.",
-      "mission2": "Building mutually beneficial strategic partnerships.",
-      "mission3": "Driving innovation and sustainable human resource development.",
-      "mission4": "Actively contributing to Indonesia's economic and social development."
+      "mission1": "Providing reliable, high-quality products at competitive prices.",
+      "mission2": "Building lasting partnerships founded on credibility.",
+      "mission3": "Increasing workforce productivity through employee competency development.",
+      "mission4": "Fostering continuous innovation in our work methods, products, and services to stay relevant to our clients’ needs."
     },
     "value": {
       "title": "Our Values",
@@ -91,11 +103,19 @@
     },
     "team": {
       "title": "Our Team",
-      "subtitle": "Driven by experienced professionals dedicated to excellence."
+      "subtitle": "Driven by experienced professionals dedicated to excellence.",
+      "units": {
+        "andika": "Construction & Procurement Division",
+        "ilham": "Construction & General Trading Division",
+        "medistra": "Healthcare Division"
+      },
+      "comingSoon": "Management profiles coming soon"
     },
     "license": {
       "title": "Business License",
-      "subtitle": "Fully licensed and officially certified to operate."
+      "subtitle": "Fully licensed through officially registered business entities.",
+      "deed": "Deed of Establishment",
+      "nib": "Business Identification Number (NIB)"
     }
   },
   "Business": {
@@ -136,18 +156,7 @@
   },
   "Work": {
     "title": "WIFA Careers",
-    "heroTitle": "Work History",
-    "historyTitle": "Project History",
-    "projectLabel": "Project",
-    "noData": "No Data Found..",
-    "viewDatabase": "View Full Project Database",
-    "searchPlaceholder": "Search project or client...",
-    "allYears": "All Years",
-    "year": "Year",
-    "found": "projects found",
-    "close": "Close",
-    "company": "Company",
-    "location": "Location"
+    "heroTitle": "Work History"
   },
   "Partners": {
     "title": "Our",
