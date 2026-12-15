@@ -1,40 +1,33 @@
-'use client';
+import type { Metadata } from 'next'
+import './globals.css'
+import { archivo, sourceSans } from './fonts'
+import Providers from '@/components/providers'
+import OrganizationJsonLd from '@/components/json-ld'
+import { buildMetadata, DEFAULT_LOCALE, SITE_NAME } from '@/lib/seo'
+import { getSiteUrl } from '@/lib/site'
 
-import { useState, useEffect } from 'react';
-import { NextIntlClientProvider } from 'next-intl';
-import "./globals.css";
-import { archivo, sourceSans } from './fonts';
+const site = getSiteUrl()
+const home = buildMetadata('home')
 
-// Import JSON langsung dari folder messages
-import idMessages from '../messages/id.json';
-import enMessages from '../messages/en.json';
+export const metadata: Metadata = {
+    ...home,
+    ...(site && { metadataBase: site }),
+    title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+    applicationName: SITE_NAME,
+    robots: { index: true, follow: true },
+    icons: {
+        icon: [{ url: '/wifa_icon.png', type: 'image/png' }],
+        apple: [{ url: '/wifa_icon.png' }],
+    },
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const [locale, setLocale] = useState<string>('id');
-  const [messages, setMessages] = useState<any>(idMessages);
-
-  useEffect(() => {
-    const savedLocale = localStorage.getItem('locale') || 'id';
-    setLocale(savedLocale);
-
-    if (savedLocale === 'en') {
-      setMessages(enMessages);
-    } else {
-      setMessages(idMessages);
-    }
-  }, []);
-
-  return (
-    <html lang={locale} className={`${archivo.variable} ${sourceSans.variable}`}>
-      <body className="font-sans antialiased">
-        <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Jakarta">
-          {children}
-        </NextIntlClientProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang={DEFAULT_LOCALE} className={`${archivo.variable} ${sourceSans.variable}`}>
+            <body className="font-sans antialiased">
+                <OrganizationJsonLd />
+                <Providers>{children}</Providers>
+            </body>
+        </html>
+    )
 }

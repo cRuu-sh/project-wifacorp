@@ -262,5 +262,11 @@
     "description": "Kami berkomitmen untuk memberikan layanan terbaik dan berkelanjutan kepada pelanggan kami, didukung oleh tim profesional yang terpercaya.",
     "navigation": "Navigasi",
     "follow": "Ikuti Kami"
+  },
+  "Meta": {
+    "home": "WIFACORP bergerak di bidang konstruksi, agrobisnis, material supplier, dan kesehatan di Bangka Belitung sejak {founded}.",
+    "about": "Cerita, visi dan misi, nilai, tim, dan lisensi usaha WIFACORP sejak {founded}.",
+    "business": "Empat unit bisnis WIFACORP: konstruksi, agrobisnis, material supplier, dan kesehatan.",
+    "partners": "Mitra WIFACORP di bidang material, kesehatan, perdagangan umum, dan agrobisnis."
   }
 }

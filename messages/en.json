@@ -262,5 +262,11 @@
     "description": "We are committed to delivering the best and most sustainable services to our clients, supported by a trusted team of professionals.",
     "navigation": "Navigation",
     "follow": "Follow Us"
+  },
+  "Meta": {
+    "home": "WIFACORP works in construction, agribusiness, material supply, and healthcare in Bangka Belitung since {founded}.",
+    "about": "WIFACORP's story, vision and mission, values, team, and business licenses since {founded}.",
+    "business": "WIFACORP's four business units: construction, agribusiness, material supply, and healthcare.",
+    "partners": "WIFACORP's partners in materials, healthcare, general trading, and agribusiness."
   }
 }
