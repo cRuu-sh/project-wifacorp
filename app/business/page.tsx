@@ -11,12 +11,17 @@ import PartnersSection from "@/components/partners-section"
 import ContactSection from "@/components/contact-section"
 import PageHero from '@/components/page-hero'
 
+const BUSINESS_TAB_IDS = ['konstruksi', 'agrobisnis', 'perdagangan', 'kesehatan'] as const
+type BusinessTabId = (typeof BUSINESS_TAB_IDS)[number]
+const isBusinessTabId = (v: string | null): v is BusinessTabId =>
+    v !== null && (BUSINESS_TAB_IDS as readonly string[]).includes(v)
+
 function BusinessContent({ typeParam }: { typeParam: string | null }) {
-    const [activeTab, setActiveTab] = useState('konstruksi')
+    const [activeTab, setActiveTab] = useState<BusinessTabId>('konstruksi')
     const tBusiness = useTranslations('Business')
     const tNav = useTranslations('Navbar')
 
-    const businessTabs = [
+    const businessTabs: { id: BusinessTabId; label: string }[] = [
         { id: 'konstruksi', label: tBusiness('units.construction.title') },
         { id: 'agrobisnis', label: tBusiness('units.agribusiness.title') },
         { id: 'perdagangan', label: tBusiness('units.trading.title') },
@@ -24,9 +29,9 @@ function BusinessContent({ typeParam }: { typeParam: string | null }) {
     ]
 
     useEffect(() => {
-        const type = typeParam
-        if (type) {
-            setActiveTab(type) // Ini bakal otomatis ganti tab sesuai parameter URL
+        // Hanya nilai ?type= yang dikenal yang dipakai; nilai lain diabaikan (tab default tetap).
+        if (isBusinessTabId(typeParam)) {
+            setActiveTab(typeParam)
         }
     }, [typeParam])
 
