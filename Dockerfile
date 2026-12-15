@@ -22,6 +22,9 @@ COPY . .
 # Base URL publik untuk canonical, Open Graph, dan sitemap (bukan secret; dibaca saat build).
 ARG NEXT_PUBLIC_SITE_URL=""
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+# Mode CSP (header dibaca saat build): kosong = enforce, "report-only" = hanya laporan.
+ARG CSP_MODE=""
+ENV CSP_MODE=${CSP_MODE}
 RUN npm run build
 
 # 3) Runtime: hanya hasil standalone, berjalan sebagai user non-root
