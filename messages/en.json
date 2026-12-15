@@ -155,8 +155,36 @@
     }
   },
   "Work": {
-    "title": "WIFA Careers",
-    "heroTitle": "Work History"
+    "heroTitle": "Our Work",
+    "heroSubtitle": "An overview of our construction, material supply, healthcare facility, and boat rental work since {since}.",
+    "sectionTitle": "Work Overview",
+    "sectionDesc": "{total} work packages, grouped by field.",
+    "packages": "{count, plural, one {# work package} other {# work packages}}",
+    "locationLabel": "Location",
+    "yearLabel": "Year",
+    "categories": {
+      "construction": "Construction & Renovation",
+      "materials": "Material Supply",
+      "healthcare": "Healthcare Facilities",
+      "marine": "Boat Rental Services"
+    },
+    "items": {
+      "housing": "Staff Housing & Dormitory Renovation",
+      "facilities": "Operational Buildings & Support Facilities",
+      "officeRepair": "Office & Operational Facility Repairs",
+      "jetty": "Timber Jetty (Steiger) Construction & Maintenance",
+      "airport": "Airport Terminal Roof & Perimeter Fence Works",
+      "civil": "Civil Works: Jogging Track, Retaining Wall & Fencing",
+      "plates": "Steel Plate Supply",
+      "profiles": "Structural Steel Supply (Angle, Channel, Beam)",
+      "pipes": "Pipe & Fitting Supply",
+      "otherMaterials": "Construction Materials & Warehouse Stock Supply",
+      "healthBuilding": "Hospital Building Construction & Expansion",
+      "healthRenovation": "Hospital Facility Renovation",
+      "healthEquipment": "Medical Equipment Supply (AED)",
+      "marinePompong": "Pompong Boat Rental for Sea Security",
+      "marineSpeed": "Speed Boat Rental for Sea Security & Transport"
+    }
   },
   "Partners": {
     "title": "Our",

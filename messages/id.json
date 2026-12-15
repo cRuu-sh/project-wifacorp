@@ -155,8 +155,36 @@
     }
   },
   "Work": {
-    "title": "Karir WIFA",
-    "heroTitle": "Work History"
+    "heroTitle": "Pekerjaan Kami",
+    "heroSubtitle": "Ringkasan pekerjaan konstruksi, pengadaan material, fasilitas kesehatan, dan jasa sewa kapal sejak {since}.",
+    "sectionTitle": "Daftar Pekerjaan",
+    "sectionDesc": "{total} paket pekerjaan, dikelompokkan per bidang.",
+    "packages": "{count} paket pekerjaan",
+    "locationLabel": "Lokasi",
+    "yearLabel": "Tahun",
+    "categories": {
+      "construction": "Konstruksi & Renovasi",
+      "materials": "Pengadaan Material",
+      "healthcare": "Fasilitas Kesehatan",
+      "marine": "Jasa Sewa Kapal"
+    },
+    "items": {
+      "housing": "Renovasi Rumah Dinas & Asrama Karyawan",
+      "facilities": "Pembangunan Gedung & Fasilitas Pendukung Operasional",
+      "officeRepair": "Perbaikan Kantor & Fasilitas Operasional",
+      "jetty": "Pembangunan & Pemeliharaan Dermaga Kayu (Steiger)",
+      "airport": "Revitalisasi Atap Terminal & Pagar Bandara",
+      "civil": "Pekerjaan Sipil: Jogging Track, Dinding Penahan & Pagar",
+      "plates": "Pengadaan Pelat Baja",
+      "profiles": "Pengadaan Baja Profil (Angle, Channel, Beam)",
+      "pipes": "Pengadaan Pipa & Fitting",
+      "otherMaterials": "Pengadaan Material Konstruksi & Stok Gudang",
+      "healthBuilding": "Pembangunan & Perluasan Gedung Rumah Sakit",
+      "healthRenovation": "Renovasi Fasilitas Rumah Sakit",
+      "healthEquipment": "Pengadaan Alat Kesehatan (AED)",
+      "marinePompong": "Sewa Kapal Pompong untuk Pengamanan Laut",
+      "marineSpeed": "Sewa Speed Boat untuk Pengamanan & Angkutan Laut"
+    }
   },
   "Partners": {
     "title": "Mitra",
