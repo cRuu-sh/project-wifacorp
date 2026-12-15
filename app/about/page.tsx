@@ -13,6 +13,7 @@ import PartnersSection from "@/components/partners-section"
 import ContactSection from "@/components/contact-section"
 import PageHero from '@/components/page-hero'
 import { accentBarClass, sectionTitleClass } from '@/lib/ui'
+import { FOUNDED_YEAR } from '@/lib/company'
 
 const TAB_IDS = ['our-story', 'visi-misi', 'value', 'team', 'lisensi'] as const
 type TabId = (typeof TAB_IDS)[number]
@@ -150,6 +151,7 @@ function AboutContent() {
                                             <p>
                                                 {tAbout.rich('story.intro', {
                                                     brand: (chunks) => <span className="text-brand-600 font-bold">{chunks}</span>,
+                                                    founded: FOUNDED_YEAR,
                                                 })}
                                             </p>
                                             <p className="bg-surface p-6 rounded-card border-l-4 border-ink text-sm md:text-base text-left">

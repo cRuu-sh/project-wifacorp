@@ -11,13 +11,21 @@ import ContactSection from "@/components/contact-section"
 import PageHero from '@/components/page-hero'
 import { useTranslations } from 'next-intl';
 import { accentBarClass, buttonClass, sectionTitleClass } from '@/lib/ui';
+import { FOUNDED_YEAR, yearsOfExperience } from '@/lib/company';
+
+// Galeri: hanya proyek yang punya foto asli di public/. Lokasi tidak ditampilkan karena sumbernya sama dengan judul.
+const GALLERY = [
+  { key: 'housingLake', img: '/portofolio-1.png' },
+  { key: 'airportRoof', img: '/portofolio-2.png' },
+] as const
 
 export default function Home() {
   const [experience, setExperience] = useState(0)
-  const targetYear = 34
+  const targetYear = yearsOfExperience()
   const tAbout = useTranslations('About');
   const tBusiness = useTranslations('Business');
   const tHero = useTranslations('Hero');
+  const tGallery = useTranslations('Gallery');
 
   // Efek counter buat angka tahun
   useEffect(() => {
@@ -58,8 +66,8 @@ export default function Home() {
             <div className="relative">
               <div className="relative w-full aspect-[4/3] rounded-card overflow-hidden bg-surface">
                 <Image
-                  src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80"
-                  alt="Wifacorp Team"
+                  src="/team.png"
+                  alt={tAbout('imageAlt')}
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
@@ -84,7 +92,7 @@ export default function Home() {
               </div>
 
               <p className="max-w-prose text-lg leading-relaxed text-body">
-                {tAbout('description')}
+                {tAbout('description', { years: targetYear, founded: FOUNDED_YEAR })}
               </p>
               <p className="max-w-prose text-lg leading-relaxed text-body">
                 {tAbout('description2')}
@@ -181,38 +189,22 @@ export default function Home() {
           {/* Heading Portfolio */}
           <div className="mb-12 md:mb-16 space-y-4">
             <h2 className={sectionTitleClass}>
-              WIFACORP <span className="text-brand-600">Gallery</span>
+              {tGallery('title')} <span className="text-brand-600">{tGallery('titleHighlight')}</span>
             </h2>
             <div className={accentBarClass} aria-hidden="true" />
           </div>
 
-          {/* Portfolio Grid */}
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-            {[
-              {
-                title: "Danau Taman Perumahan PT. Timah Tbk.",
-                location: "Danau Taman Perumahan PT. Timah Tbk.",
-                img: "/portofolio-1.png"
-              },
-              {
-                title: "Revitalisasi Atap Bandar Udara Depati Amir Pangkalpinang",
-                location: "Revitalisasi Atap Bandar Udara Depati Amir Pangkalpinang",
-                img: "/portofolio-2.png"
-              },
-              {
-                title: "Reparasi Pagar Wiremesh Bandara ",
-                location: "Reparasi Pagar Wiremesh Bandara",
-                img: "https://images.unsplash.com/photo-1769752803898-e7e9a843a120?q=80&w=800&auto=format&fit=crop"
-              }
-            ].map((project) => (
-              <li key={project.img} className="group">
+          {/* Portfolio Grid: hanya proyek dengan foto asli */}
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {GALLERY.map((project) => (
+              <li key={project.key} className="group">
                 {/* Image Container with Aspect Ratio */}
-                <div className="relative overflow-hidden rounded-card aspect-[4/5] bg-surface">
+                <div className="relative overflow-hidden rounded-card aspect-[4/3] bg-surface">
                   <Image
                     src={project.img}
-                    alt={project.title}
+                    alt={tGallery(`items.${project.key}`)}
                     fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -220,11 +212,8 @@ export default function Home() {
                 {/* Project Info */}
                 <div className="mt-5">
                   <h3 className="font-display text-h4 font-semibold text-ink transition-colors group-hover:text-brand-600">
-                    {project.title}
+                    {tGallery(`items.${project.key}`)}
                   </h3>
-                  <p className="mt-2 text-sm text-muted">
-                    {project.location}
-                  </p>
                 </div>
               </li>
             ))}

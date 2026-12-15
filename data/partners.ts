@@ -2,8 +2,13 @@
 
 export type Partner = {
   id: number
-  name: string
+  /** Nama mitra asli. Kosong bila entri masih placeholder. */
+  name?: string
   logo: string
+  /** Logo ada, tetapi nama mitra belum dikonfirmasi klien (OQ-10). */
+  placeholder?: true
+  /** Tampil di section Mitra (home, about, business, work). */
+  featured?: true
 }
 
 export type PartnerCategoryKey = 'materialSuppliers' | 'healthcare' | 'trading' | 'agribusiness'
@@ -16,27 +21,29 @@ export type PartnerCategory = {
 }
 
 const logo = (id: number) => `/partner-${id}.png`
-const partner = (id: number, name: string): Partner => ({ id, name, logo: logo(id) })
+const partner = (id: number, name: string, opts: { featured?: true } = {}): Partner => ({ id, name, logo: logo(id), ...opts })
+/** Logo tanpa nama yang terkonfirmasi. Nama tidak dikarang; tunggu daftar dari klien (OQ-10). */
+const placeholder = (id: number): Partner => ({ id, logo: logo(id), placeholder: true })
 
-// TODO(B6): ganti nama dummy "Partner N" dengan nama mitra asli dari klien (OQ-10).
-const materialSuppliers: Partner[] = Array.from({ length: 15 }, (_, i) => partner(i + 1, `Partner ${i + 1}`))
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
+
+const materialSuppliers: Partner[] = range(1, 15).map(placeholder)
 
 const healthcare: Partner[] = [
-  partner(17, 'Promed'),
-  partner(18, 'PT. Otto Pharmaceutical Industries'),
-  partner(19, 'PT. Surya Dermato Medica Laboratories'),
-  partner(20, 'PT. Pratapa Normala'),
-  partner(21, 'Sanbe Farma'),
-  partner(22, 'PT. Simex Pharmaceutical Indonesia'),
-  partner(23, 'PT. Interbat'),
+  partner(17, 'Promed', { featured: true }),
+  partner(18, 'PT. Otto Pharmaceutical Industries', { featured: true }),
+  partner(19, 'PT. Surya Dermato Medica Laboratories', { featured: true }),
+  partner(20, 'PT. Pratapa Normala', { featured: true }),
+  partner(21, 'Sanbe Farma', { featured: true }),
+  partner(22, 'PT. Simex Pharmaceutical Indonesia', { featured: true }),
+  partner(23, 'PT. Interbat', { featured: true }),
 ]
 
-// TODO(B6): ganti nama dummy "Trading Partner N" dengan nama mitra asli dari klien (OQ-10).
-const trading: Partner[] = Array.from({ length: 26 }, (_, i) => partner(i + 24, `Trading Partner ${i + 24}`))
+const trading: Partner[] = range(24, 49).map(placeholder)
 
 const agribusiness: Partner[] = [
-  partner(50, 'PT. Pupuk Indonesia (Persero)'),
-  partner(51, 'PT. Saprotan Utama'),
+  partner(50, 'PT. Pupuk Indonesia (Persero)', { featured: true }),
+  partner(51, 'PT. Saprotan Utama', { featured: true }),
 ]
 
 export const partnerCategories: PartnerCategory[] = [
@@ -46,5 +53,10 @@ export const partnerCategories: PartnerCategory[] = [
   { key: 'agribusiness', anchor: 'agribusiness', partners: agribusiness },
 ]
 
-/** Logo yang tampil di section Mitra (home, about, business, work). */
-export const featuredPartners: Partner[] = materialSuppliers.slice(0, 6)
+const allPartners = partnerCategories.flatMap((c) => c.partners)
+
+/** Logo yang tampil di section Mitra: hanya entri dengan flag `featured`. */
+export const featuredPartners: Partner[] = allPartners.filter((p) => p.featured)
+
+/** Entri placeholder (untuk laporan dan pengecekan). */
+export const placeholderPartners: Partner[] = allPartners.filter((p) => p.placeholder)

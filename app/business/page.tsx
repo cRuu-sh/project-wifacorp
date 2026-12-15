@@ -94,8 +94,8 @@ function BusinessContent() {
                                         <div className="relative">
                                                                                         <div className="relative h-[320px] md:h-[400px] rounded-card overflow-hidden bg-surface">
                                                 <Image
-                                                    src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1000"
-                                                    alt="Konstruksi Wifa"
+                                                    src="/konstruksi.png"
+                                                    alt={tBusiness('units.construction.imageAlt')}
                                                     fill
                                                     sizes="(min-width: 768px) 50vw, 100vw"
                                                     className="object-cover"
@@ -112,9 +112,10 @@ function BusinessContent() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                                         <div className="relative h-[320px] md:h-[400px] rounded-card overflow-hidden bg-surface order-last md:order-first">
                                             <Image
-                                                src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?q=80&w=1000"
-                                                alt="Agrobisnis Wifa"
+                                                src="/agrobisnis.jpg"
+                                                alt={tBusiness('units.agribusiness.imageAlt')}
                                                 fill
+                                                sizes="(min-width: 768px) 50vw, 100vw"
                                                 className="object-cover"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 to-transparent flex items-end p-6 md:p-8">

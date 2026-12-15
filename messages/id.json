@@ -52,7 +52,7 @@
   "About": {
     "title": "Tentang WIFACORP",
     "subtitle": "Lebih dari Tiga Dekade Pengalaman",
-    "description": "Kami adalah perusahaan yang berkomitmen untuk memberikan layanan terbaik dalam bidang kami. Dengan pengalaman lebih dari satu dekade, kami terus berinovasi dan beradaptasi dengan perkembangan teknologi untuk memenuhi kebutuhan klien secara profesional dan berkelanjutan.",
+    "description": "Kami adalah perusahaan yang berkomitmen untuk memberikan layanan terbaik dalam bidang kami. Dengan pengalaman {years} tahun sejak {founded}, kami terus berinovasi dan beradaptasi dengan perkembangan teknologi untuk memenuhi kebutuhan klien secara profesional dan berkelanjutan.",
     "description2": "Nilai utama kami adalah integritas, kualitas, dan kepuasan pelanggan. Kami percaya bahwa kolaborasi dan kepercayaan adalah fondasi utama untuk membangun hubungan jangka panjang yang sukses.",
     "cta": "Baca Selengkapnya",
     "experience": "Tahun Pengalaman",
@@ -65,7 +65,7 @@
     },
     "story": {
       "title": "Perjalanan Kami",
-      "intro": "<brand>WIFACORP</brand> telah berdiri sejak tahun 1992. Perusahaan kami beroperasi di beberapa sektor bisnis, termasuk pengadaan barang dan jasa konstruksi, serta aktif terlibat dalam sektor kesehatan. Dengan pengalaman lebih dari tiga dekade, kami berkomitmen untuk memberikan solusi terbaik bagi mitra kami.",
+      "intro": "<brand>WIFACORP</brand> telah berdiri sejak tahun {founded}. Perusahaan kami beroperasi di beberapa sektor bisnis, termasuk pengadaan barang dan jasa konstruksi, serta aktif terlibat dalam sektor kesehatan. Dengan pengalaman lebih dari tiga dekade, kami berkomitmen untuk memberikan solusi terbaik bagi mitra kami.",
       "clients": "Beberapa mitra bisnis WIFACORP antara lain PT. Timah Tbk, PT. DAK, PT. Angkasa Pura II, PT. Bakti Timah Medika, Pemerintah Daerah Kota Pangkalpinang, Kantor Pelayanan Pajak Bangka dan Pangkalpinang, Badan Karantina Pertanian Pangkalpinang, Kantor Pelayanan Bea dan Cukai Kota Pangkalpinang, serta Pemerintah Provinsi Kepulauan Bangka Belitung.",
       "historyTitle": "Sejarah",
       "historyHighlight": "Kami",
@@ -116,7 +116,8 @@
       "subtitle": "Beroperasi dengan legalitas penuh melalui entitas bisnis yang terdaftar secara resmi.",
       "deed": "Akta Pendirian",
       "nib": "Nomor Induk Berusaha (NIB)"
-    }
+    },
+    "imageAlt": "Pekerja lapangan dengan perlengkapan keselamatan"
   },
   "Business": {
     "title": "Bisnis WIFACORP",
@@ -131,14 +132,16 @@
         "item1": "Pembangunan Gedung",
         "item2": "Fasilitas Publik",
         "item3": "Renovasi Skala Besar",
-        "item4": "Manajemen Material"
+        "item4": "Manajemen Material",
+        "imageAlt": "Lokasi proyek konstruksi gedung"
       },
       "agribusiness": {
         "title": "Agrobisnis",
         "desc": "Menyediakan solusi terpadu untuk kebutuhan pertanian dan hasil bumi yang berkelanjutan.",
         "imageCaption": "Ketahanan Pangan Berkelanjutan",
         "heading": "Optimalisasi Sektor Agrobisnis",
-        "coreFocusLabel": "Core Focus:"
+        "coreFocusLabel": "Core Focus:",
+        "imageAlt": "Perkebunan dan lahan agrobisnis"
       },
       "trading": {
         "title": "Material Supplier",
@@ -160,6 +163,14 @@
         "box3Title": "Layanan",
         "box3Desc": "Konsultasi & Manajemen Fasilitas Medis"
       }
+    }
+  },
+  "Gallery": {
+    "title": "WIFACORP",
+    "titleHighlight": "Gallery",
+    "items": {
+      "housingLake": "Danau Taman Perumahan PT. Timah Tbk.",
+      "airportRoof": "Revitalisasi Atap Bandar Udara Depati Amir Pangkalpinang"
     }
   },
   "Work": {
@@ -205,7 +216,8 @@
       "healthcare": "Healthcare Network",
       "trading": "General Trading",
       "agribusiness": "Agrobisnis Strategic"
-    }
+    },
+    "logoAlt": "Logo mitra WIFACORP"
   },
   "Contact": {
     "title": "Hubungi",

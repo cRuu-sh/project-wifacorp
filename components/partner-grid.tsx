@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import type { Partner } from '@/data/partners'
 
 // Lebar kartu per jumlah kolom (flex-wrap + gap). Baris terakhir yang tidak penuh di-center.
@@ -37,6 +38,7 @@ export function partnerGridColumns(count: number) {
 }
 
 export default function PartnerGrid({ partners }: { partners: Partner[] }) {
+    const t = useTranslations('Partners')
     const { base, sm, lg } = partnerGridColumns(partners.length)
     const itemWidth = `${BASE_W[base]} ${SM_W[sm]} ${LG_W[lg]}`
 
@@ -48,7 +50,7 @@ export default function PartnerGrid({ partners }: { partners: Partner[] }) {
                         <div className="relative h-full w-full">
                             <Image
                                 src={p.logo}
-                                alt={p.name}
+                                alt={p.name ?? t('logoAlt')}
                                 fill
                                 sizes="(min-width: 1024px) 200px, (min-width: 640px) 25vw, 33vw"
                                 className="object-contain grayscale transition duration-300 group-hover:grayscale-0"

@@ -52,7 +52,7 @@
   "About": {
     "title": "About WIFACORP",
     "subtitle": "Over Three Decades of Excellence",
-    "description": "We are a company committed to delivering the best services in our fields. With over a decade of experience, we continue to innovate and adapt to technological advancements to meet our clients' needs professionally and sustainably.",
+    "description": "We are a company committed to delivering the best services in our fields. With {years} years of experience since {founded}, we continue to innovate and adapt to technological advancements to meet our clients' needs professionally and sustainably.",
     "description2": "Our core values are integrity, quality, and customer satisfaction. We believe that collaboration and trust are the primary foundations for building long-term successful relationships.",
     "cta": "Read More",
     "experience": "Years of Experience",
@@ -65,7 +65,7 @@
     },
     "story": {
       "title": "Our Journey",
-      "intro": "<brand>WIFACORP</brand> has been operating since 1992. Our companies work across several business sectors, including the procurement of goods and construction services, and are actively involved in healthcare. With more than three decades of experience, we are committed to delivering the best solutions for our partners.",
+      "intro": "<brand>WIFACORP</brand> has been operating since {founded}. Our companies work across several business sectors, including the procurement of goods and construction services, and are actively involved in healthcare. With more than three decades of experience, we are committed to delivering the best solutions for our partners.",
       "clients": "WIFACORP's business partners include PT. Timah Tbk, PT. DAK, PT. Angkasa Pura II, PT. Bakti Timah Medika, the Pangkalpinang City Government, the Bangka and Pangkalpinang Tax Service Offices, the Pangkalpinang Agricultural Quarantine Agency, the Pangkalpinang Customs and Excise Office, and the Bangka Belitung Islands Provincial Government.",
       "historyTitle": "Our",
       "historyHighlight": "History",
@@ -116,7 +116,8 @@
       "subtitle": "Fully licensed through officially registered business entities.",
       "deed": "Deed of Establishment",
       "nib": "Business Identification Number (NIB)"
-    }
+    },
+    "imageAlt": "Field workers in safety gear"
   },
   "Business": {
     "title": "WIFACORP Business",
@@ -131,14 +132,16 @@
         "item1": "Building Construction",
         "item2": "Public Facilities",
         "item3": "Large-Scale Renovation",
-        "item4": "Material Management"
+        "item4": "Material Management",
+        "imageAlt": "Building construction site"
       },
       "agribusiness": {
         "title": "Agribusiness",
         "desc": "Providing integrated solutions for agricultural needs and sustainable produce.",
         "imageCaption": "Sustainable Food Security",
         "heading": "Agribusiness Sector Optimization",
-        "coreFocusLabel": "Core Focus:"
+        "coreFocusLabel": "Core Focus:",
+        "imageAlt": "Plantation and agribusiness land"
       },
       "trading": {
         "title": "Material Supplier",
@@ -160,6 +163,14 @@
         "box3Title": "Services",
         "box3Desc": "Medical Facility Consulting & Management"
       }
+    }
+  },
+  "Gallery": {
+    "title": "WIFACORP",
+    "titleHighlight": "Gallery",
+    "items": {
+      "housingLake": "PT. Timah Tbk. Housing Park Lake",
+      "airportRoof": "Depati Amir Airport Pangkalpinang Roof Revitalization"
     }
   },
   "Work": {
@@ -205,7 +216,8 @@
       "healthcare": "Healthcare Network",
       "trading": "General Trading",
       "agribusiness": "Agribusiness Strategic"
-    }
+    },
+    "logoAlt": "WIFACORP partner logo"
   },
   "Contact": {
     "title": "Contact",

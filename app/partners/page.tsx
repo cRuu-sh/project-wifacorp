@@ -21,7 +21,6 @@ export default function PartnersPage() {
                 title={<>{tPartners('title')} <span className="text-brand-400">{tPartners('titleHighlight')}</span></>}
                 subtitle={tPartners('description')}
                 crumb={tNav('partners')}
-                image={{ src: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=2000' }}
             />
 
             {/* MAIN CONTENT: satu section per kategori, dengan anchor untuk panel navbar */}
