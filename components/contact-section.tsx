@@ -13,6 +13,7 @@ import {
     type ContactFieldError,
     type ContactFieldErrors,
 } from '@/lib/contact-validation'
+import { accentBarClass, buttonClass } from '@/lib/ui'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -68,11 +69,11 @@ export default function ContactSection() {
     }
 
     const inputClass = (field: ContactField) =>
-        `w-full rounded-2xl border-2 bg-gray-50 px-4 py-3.5 font-medium text-gray-900 transition-colors focus:bg-white focus:outline-none sm:px-6 sm:py-4 ${errors[field] ? 'border-red-500 focus:border-red-600' : 'border-transparent focus:border-red-600'}`
+        `w-full rounded-control border bg-white px-4 py-3 text-base text-ink placeholder:text-muted transition-colors focus:outline-none focus:ring-2 focus:ring-brand-600/20 disabled:opacity-60 ${errors[field] ? 'border-danger focus:border-danger' : 'border-line hover:border-muted focus:border-brand-600'}`
 
     const renderError = (field: ContactField) =>
         errors[field] ? (
-            <p id={`contact-${field}-error`} className="ml-1 text-sm font-semibold text-red-600">
+            <p id={`contact-${field}-error`} className="text-sm font-medium text-danger">
                 {fieldMessage(field, errors[field]!)}
             </p>
         ) : null
@@ -97,29 +98,26 @@ export default function ContactSection() {
     return (
         <section
             id="contact"
-            className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-red-800 via-red-600 to-red-700 py-20 md:py-32"
+            className="scroll-mt-20 bg-navy-950 py-section md:py-section-lg"
         >
-            <div className="absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/2 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-            <div className="absolute bottom-0 left-0 h-[400px] w-[400px] -translate-x-1/2 translate-y-1/2 rounded-full bg-black/20 blur-3xl" aria-hidden="true" />
-
-            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="mb-12 text-center md:mb-20">
-                    <h2 className="mb-6 text-4xl font-black capitalize italic leading-none tracking-tighter text-white md:text-6xl">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="mb-12 text-center md:mb-16">
+                    <h2 className="mb-4 font-display text-h2 font-bold text-white">
                         {t('title')} <span>{t('titleHighlight')}</span>
                     </h2>
-                    <div className="mx-auto mb-8 h-2 w-24 bg-white" />
-                    <p className="mx-auto max-w-2xl text-lg font-bold leading-relaxed text-white/90">
+                    <div className={`${accentBarClass} mx-auto mb-6`} aria-hidden="true" />
+                    <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/75">
                         {t('description')}
                     </p>
                 </div>
 
                 <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
                     {/* FORM */}
-                    <div className="rounded-3xl border border-white/20 bg-white p-5 shadow-2xl sm:p-8 md:rounded-[2.5rem] md:p-12">
+                    <div className="rounded-card bg-white p-5 shadow-raised sm:p-8 md:p-10">
                         <form className="space-y-6" onSubmit={handleSubmit} noValidate>
                             <div className="grid gap-6 md:grid-cols-2">
                                 <div className="space-y-2">
-                                    <label htmlFor="contact-name" className="ml-1 block text-xs font-black capitalize tracking-widest text-gray-900">
+                                    <label htmlFor="contact-name" className="block text-sm font-semibold text-ink">
                                         {t('nameLabel')}
                                     </label>
                                     <input
@@ -132,7 +130,7 @@ export default function ContactSection() {
                                     {renderError('name')}
                                 </div>
                                 <div className="space-y-2">
-                                    <label htmlFor="contact-email" className="ml-1 block text-xs font-black capitalize tracking-widest text-gray-900">
+                                    <label htmlFor="contact-email" className="block text-sm font-semibold text-ink">
                                         {t('emailLabel')}
                                     </label>
                                     <input
@@ -148,7 +146,7 @@ export default function ContactSection() {
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="contact-message" className="ml-1 block text-xs font-black capitalize tracking-widest text-gray-900">
+                                <label htmlFor="contact-message" className="block text-sm font-semibold text-ink">
                                     {t('messageLabel')}
                                 </label>
                                 <textarea
@@ -179,7 +177,7 @@ export default function ContactSection() {
                                 type="submit"
                                 disabled={status === 'loading'}
                                 aria-busy={status === 'loading'}
-                                className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-red-600 text-sm font-black capitalize tracking-[0.2em] text-white shadow-xl transition-colors duration-300 hover:bg-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-60"
+                                className={buttonClass('primary', 'group w-full min-h-12')}
                             >
                                 {status === 'loading' ? t('sending') : t('submit')}
                                 <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
@@ -187,13 +185,13 @@ export default function ContactSection() {
 
                             <div role="status" aria-live="polite" className="min-h-6">
                                 {status === 'success' && (
-                                    <p className="flex items-center justify-center gap-2 text-center text-sm font-bold text-green-700">
+                                    <p className="flex items-center justify-center gap-2 text-center text-sm font-semibold text-success">
                                         <CheckCircle2 size={18} aria-hidden="true" />
                                         {t('success')}
                                     </p>
                                 )}
                                 {status === 'error' && errorCode && (
-                                    <p className="flex items-center justify-center gap-2 text-center text-sm font-bold text-red-600">
+                                    <p className="flex items-center justify-center gap-2 text-center text-sm font-semibold text-danger">
                                         <AlertCircle size={18} aria-hidden="true" />
                                         {t(`errors.${errorCode}`)}
                                     </p>
@@ -205,22 +203,22 @@ export default function ContactSection() {
                     {/* INFO KONTAK */}
                     <div className="space-y-10 text-white lg:pt-8">
                         <div className="space-y-4">
-                            <h3 className="text-3xl font-black capitalize italic leading-tight tracking-tighter md:text-4xl">
+                            <h3 className="font-display text-h3 font-semibold">
                                 {t('directTitle')}
                             </h3>
-                            <p className="max-w-md text-lg font-medium text-white/80">{t('directDesc')}</p>
+                            <p className="max-w-md text-lg leading-relaxed text-white/75">{t('directDesc')}</p>
                         </div>
 
                         <ul className="space-y-5">
                             {info.map(({ icon: Icon, label, text, href }) => {
                                 const content = (
                                     <>
-                                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
-                                            <Icon size={24} aria-hidden="true" />
+                                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control border border-white/15 bg-white/5 text-brand-400">
+                                            <Icon size={22} aria-hidden="true" />
                                         </span>
                                         <span className="min-w-0">
                                             <span className="sr-only">{label}: </span>
-                                            <span className="break-words text-lg font-bold tracking-tight">{text}</span>
+                                            <span className="break-words text-lg font-medium">{text}</span>
                                         </span>
                                     </>
                                 )

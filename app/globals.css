@@ -1,31 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * TOKEN DESAIN WIFACORP (satu sumber)
+ * Pakai lewat utility Tailwind: bg-navy-950, text-brand-600, rounded-card,
+ * shadow-raised, py-section, text-h2, font-display, dan seterusnya.
+ */
+@theme {
+  /* Font: di-load lewat next/font di app/fonts.ts */
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Warna: navy (dasar), merah (satu aksen), netral, status */
+  --color-navy-950: #0a1128;
+  --color-navy-900: #111c3d;
+  --color-navy-800: #1d2a52;
+  --color-navy-700: #2e3c66;
+
+  --color-brand-50: #fdeef0;
+  --color-brand-400: #f0606c;
+  --color-brand-500: #e11d2e;
+  --color-brand-600: #c8102e;
+  --color-brand-700: #a30d25;
+
+  --color-ink: #0f172a;
+  --color-body: #334155;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #f6f7f9;
+
+  --color-success: #15803d;
+  --color-danger: #b42318;
+  --color-warning: #b45309;
+
+  /* Radius: 2 tingkat */
+  --radius-control: 0.375rem;
+  --radius-card: 0.75rem;
+
+  /* Shadow: 2 tingkat */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+  --shadow-raised: 0 18px 40px -16px rgb(15 23 42 / 0.28);
+
+  /* Spacing section */
+  --spacing-section: 5rem;
+  --spacing-section-lg: 7rem;
+
+  /* Skala heading */
+  --text-display: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+  --text-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.35;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
-}
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
 
-html {
-  scroll-behavior: smooth;
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }

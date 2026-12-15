@@ -44,7 +44,7 @@ export default function PartnerGrid({ partners }: { partners: Partner[] }) {
         <ul className="flex flex-wrap justify-center gap-4 lg:gap-6">
             {partners.map((p) => (
                 <li key={p.id} className={`${itemWidth} shrink-0`}>
-                    <div className="group flex aspect-[3/2] items-center justify-center rounded-xl border border-slate-200 bg-white p-4 transition-shadow duration-300 hover:shadow-md md:p-5">
+                    <div className="group flex aspect-[3/2] items-center justify-center rounded-card border border-line bg-white p-4 transition-shadow duration-300 hover:shadow-card md:p-5">
                         <div className="relative h-full w-full">
                             <Image
                                 src={p.logo}

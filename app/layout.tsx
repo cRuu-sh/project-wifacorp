@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import "./globals.css";
+import { archivo, sourceSans } from './fonts';
 
 // Import JSON langsung dari folder messages
 import idMessages from '../messages/id.json';
@@ -28,8 +29,8 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang={locale}>
-      <body className="antialiased">
+    <html lang={locale} className={`${archivo.variable} ${sourceSans.variable}`}>
+      <body className="font-sans antialiased">
         <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Jakarta">
           {children}
         </NextIntlClientProvider>

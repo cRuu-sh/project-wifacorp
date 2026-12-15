@@ -268,11 +268,11 @@ export default function Navbar() {
     const itemClass = (active: boolean) =>
         [
             'relative inline-flex h-full items-center gap-1.5 px-3 text-sm font-semibold transition-colors',
-            'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:bg-red-600 after:transition-transform',
-            'hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-red-600',
+            'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:bg-brand-600 after:transition-transform',
+            'hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600',
             active ? 'after:scale-x-100' : 'after:scale-x-0',
             solid
-                ? active ? 'text-red-600' : 'text-slate-800 hover:text-red-600'
+                ? active ? 'text-brand-600' : 'text-ink hover:text-brand-600'
                 : 'text-white',
         ].join(' ')
 
@@ -286,9 +286,9 @@ export default function Navbar() {
                         type="button"
                         onClick={() => handleLanguageChange(lang)}
                         aria-pressed={current}
-                        className={`min-w-9 rounded px-2 py-1 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-red-600 ${current
-                            ? 'bg-red-600 text-white'
-                            : dark ? 'text-white/70 hover:text-white' : 'text-slate-600 hover:text-red-600'
+                        className={`min-w-9 rounded-control px-2 py-1 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-brand-600 ${current
+                            ? 'bg-brand-600 text-white'
+                            : dark ? 'text-white/70 hover:text-white' : 'text-body hover:text-brand-600'
                             }`}
                     >
                         {lang}
@@ -308,16 +308,16 @@ export default function Navbar() {
                 {/* TOP BAR (desktop) */}
                 <div
                     inert={isScrolled}
-                    className={`hidden overflow-hidden bg-[#0a1128] text-white/80 transition-[max-height] duration-300 motion-reduce:transition-none lg:block ${isScrolled ? 'max-h-0' : 'max-h-10'}`}
+                    className={`hidden overflow-hidden bg-navy-950 text-white/80 transition-[max-height] duration-300 motion-reduce:transition-none lg:block ${isScrolled ? 'max-h-0' : 'max-h-10'}`}
                 >
                     <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-8 text-xs">
                         <div className="flex items-center gap-6">
-                            <a href={telHref(phone)} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                            <a href={telHref(phone)} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
                                 <Phone size={14} aria-hidden="true" />
                                 <span className="sr-only">{t('phone')}: </span>
                                 {phone}
                             </a>
-                            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
                                 <Mail size={14} aria-hidden="true" />
                                 <span className="sr-only">{t('email')}: </span>
                                 {email}
@@ -329,17 +329,17 @@ export default function Navbar() {
 
                 {/* MAIN BAR */}
                 <div
-                    className={`border-b transition-colors duration-300 motion-reduce:transition-none ${solid ? 'border-slate-200 bg-white shadow-sm' : 'border-white/15 bg-transparent'}`}
+                    className={`border-b transition-colors duration-300 motion-reduce:transition-none ${solid ? 'border-line bg-white shadow-card' : 'border-white/15 bg-transparent'}`}
                 >
                     <div className={`mx-auto flex max-w-7xl items-stretch justify-between px-5 transition-[height] duration-300 motion-reduce:transition-none md:px-8 ${isScrolled ? 'h-16' : 'h-20'}`}>
                         {/* LOGO */}
                         <Link
                             href="/"
                             data-nav-group="logo"
-                            className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
+                            className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
                         >
                             <Image src="/logo_wifa.png" alt="" width={44} height={44} priority className="h-10 w-10 md:h-11 md:w-11" />
-                            <span className={`text-lg font-black tracking-tight transition-colors md:text-xl ${solid ? 'text-slate-900' : 'text-white'}`}>
+                            <span className={`font-display text-lg font-bold tracking-tight transition-colors md:text-xl ${solid ? 'text-ink' : 'text-white'}`}>
                                 WIFACORP
                             </span>
                         </Link>
@@ -393,11 +393,11 @@ export default function Navbar() {
                                                 id={panelId(g.key)}
                                                 ref={(el) => { panelRefs.current[g.key] = el }}
                                                 onKeyDown={onPanelKeyDown}
-                                                className={`absolute inset-x-0 top-full border-b border-slate-200 bg-white shadow-lg transition-[opacity,visibility,translate] duration-200 motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-1 opacity-0'}`}
+                                                className={`absolute inset-x-0 top-full border-b border-line bg-white shadow-raised transition-[opacity,visibility,translate] duration-200 motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-1 opacity-0'}`}
                                             >
                                                 <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
                                                     <div className="col-span-8">
-                                                        <p className="px-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                                                        <p className="px-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
                                                             {g.label}
                                                         </p>
                                                         <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-1">
@@ -406,14 +406,14 @@ export default function Navbar() {
                                                                     <Link
                                                                         href={l.href}
                                                                         onClick={() => setOpenPanel(null)}
-                                                                        className="group flex min-h-11 flex-col justify-center rounded-md px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-red-600"
+                                                                        className="group flex min-h-11 flex-col justify-center rounded-control px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-brand-600"
                                                                     >
-                                                                        <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-slate-900 transition-colors group-hover:text-red-600">
+                                                                        <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-ink transition-colors group-hover:text-brand-600">
                                                                             {l.label}
                                                                             <ArrowRight size={14} aria-hidden="true" className="opacity-0 transition-opacity group-hover:opacity-100" />
                                                                         </span>
                                                                         {l.desc && (
-                                                                            <span className="mt-1 text-sm leading-snug text-slate-500">{l.desc}</span>
+                                                                            <span className="mt-1 text-sm leading-snug text-muted">{l.desc}</span>
                                                                         )}
                                                                     </Link>
                                                                 </li>
@@ -422,13 +422,13 @@ export default function Navbar() {
                                                     </div>
 
                                                     {g.highlight && (
-                                                        <div className="col-span-4 flex flex-col rounded-lg bg-[#0a1128] p-8 text-white">
-                                                            <p className="text-lg font-bold">{g.highlight.title}</p>
+                                                        <div className="col-span-4 flex flex-col rounded-card bg-navy-950 p-8 text-white">
+                                                            <p className="font-display text-h4 font-semibold">{g.highlight.title}</p>
                                                             <p className="mt-2 text-sm leading-relaxed text-white/75">{g.highlight.desc}</p>
                                                             <Link
                                                                 href={g.href}
                                                                 onClick={() => setOpenPanel(null)}
-                                                                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-md bg-red-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                                                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-control bg-brand-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                                             >
                                                                 {g.highlight.cta}
                                                                 <ArrowRight size={16} aria-hidden="true" />
@@ -447,7 +447,7 @@ export default function Navbar() {
                         <div className="flex items-center gap-3" data-nav-group="actions">
                             <Link
                                 href="/#contact"
-                                className={`hidden min-h-11 items-center rounded-md border px-5 text-sm font-semibold transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:inline-flex ${solid ? 'border-slate-300 text-slate-900' : 'border-white/40 text-white'}`}
+                                className={`hidden min-h-11 items-center rounded-control border px-5 text-sm font-semibold transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:inline-flex ${solid ? 'border-line text-ink' : 'border-white/40 text-white'}`}
                             >
                                 {t('contact')}
                             </Link>
@@ -459,10 +459,10 @@ export default function Navbar() {
                                 aria-label={t('openMenu')}
                                 aria-expanded={drawerOpen}
                                 aria-controls={DRAWER_ID}
-                                className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-red-600 lg:hidden"
+                                className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-control focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
                             >
                                 {[0, 1, 2].map((i) => (
-                                    <span key={i} aria-hidden="true" className={`block h-0.5 w-6 ${solid ? 'bg-slate-900' : 'bg-white'}`} />
+                                    <span key={i} aria-hidden="true" className={`block h-0.5 w-6 ${solid ? 'bg-ink' : 'bg-white'}`} />
                                 ))}
                             </button>
                         </div>
@@ -485,19 +485,19 @@ export default function Navbar() {
                         animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
                         exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
                         transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
-                        className="fixed inset-0 z-[120] flex h-[100dvh] flex-col bg-[#0a1128] text-white lg:hidden"
+                        className="fixed inset-0 z-[120] flex h-[100dvh] flex-col bg-navy-950 text-white lg:hidden"
                     >
                         <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-5 md:px-8">
-                            <Link href="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-red-600">
+                            <Link href="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-brand-600">
                                 <Image src="/logo_wifa.png" alt="" width={40} height={40} className="h-10 w-10" />
-                                <span className="text-lg font-black tracking-tight">WIFACORP</span>
+                                <span className="font-display text-lg font-bold tracking-tight">WIFACORP</span>
                             </Link>
                             <button
                                 ref={closeBtnRef}
                                 type="button"
                                 onClick={closeDrawer}
                                 aria-label={t('closeMenu')}
-                                className="flex h-11 w-11 items-center justify-center rounded-md border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-red-600"
+                                className="flex h-11 w-11 items-center justify-center rounded-control border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand-600"
                             >
                                 <X size={22} aria-hidden="true" />
                             </button>
@@ -510,7 +510,7 @@ export default function Navbar() {
                                         href="/"
                                         onClick={() => setDrawerOpen(false)}
                                         aria-current={pathname === '/' ? 'page' : undefined}
-                                        className={`flex min-h-14 items-center text-lg font-semibold transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600 ${pathname === '/' ? 'text-red-500' : ''}`}
+                                        className={`flex min-h-14 items-center text-lg font-semibold transition-colors hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-brand-600 ${pathname === '/' ? 'text-brand-500' : ''}`}
                                     >
                                         {t('home')}
                                     </Link>
@@ -524,7 +524,7 @@ export default function Navbar() {
                                                     href={g.href}
                                                     onClick={() => setDrawerOpen(false)}
                                                     aria-current={active ? 'page' : undefined}
-                                                    className={`flex min-h-14 items-center text-lg font-semibold transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600 ${active ? 'text-red-500' : ''}`}
+                                                    className={`flex min-h-14 items-center text-lg font-semibold transition-colors hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-brand-600 ${active ? 'text-brand-500' : ''}`}
                                                 >
                                                     {g.label}
                                                 </Link>
@@ -540,7 +540,7 @@ export default function Navbar() {
                                                 onClick={() => setOpenMobileSub(open ? null : g.key)}
                                                 aria-expanded={open}
                                                 aria-controls={subId}
-                                                className={`flex min-h-14 w-full items-center justify-between text-left text-lg font-semibold transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600 ${active || open ? 'text-red-500' : ''}`}
+                                                className={`flex min-h-14 w-full items-center justify-between text-left text-lg font-semibold transition-colors hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-brand-600 ${active || open ? 'text-brand-500' : ''}`}
                                             >
                                                 {g.label}
                                                 <ChevronDown size={20} aria-hidden="true" className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
@@ -550,13 +550,13 @@ export default function Navbar() {
                                                 inert={!open}
                                                 className={`grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                                             >
-                                                <ul className="overflow-hidden border-l-2 border-red-600/40 pl-4">
+                                                <ul className="overflow-hidden border-l-2 border-brand-600/40 pl-4">
                                                     {g.links.map((l) => (
                                                         <li key={l.href}>
                                                             <Link
                                                                 href={l.href}
                                                                 onClick={() => setDrawerOpen(false)}
-                                                                className="flex min-h-11 items-center text-base text-white/75 transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600"
+                                                                className="flex min-h-11 items-center text-base text-white/75 transition-colors hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-brand-600"
                                                             >
                                                                 {l.label}
                                                             </Link>
@@ -567,7 +567,7 @@ export default function Navbar() {
                                                             <Link
                                                                 href={g.href}
                                                                 onClick={() => setDrawerOpen(false)}
-                                                                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600"
+                                                                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-brand-600"
                                                             >
                                                                 {g.highlight.cta}
                                                                 <ArrowRight size={16} aria-hidden="true" />
@@ -584,7 +584,7 @@ export default function Navbar() {
                             <Link
                                 href="/#contact"
                                 onClick={() => setDrawerOpen(false)}
-                                className="mt-6 flex min-h-12 items-center justify-center rounded-md bg-red-600 px-5 text-base font-semibold transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                className="mt-6 flex min-h-12 items-center justify-center rounded-control bg-brand-600 px-5 text-base font-semibold transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                             >
                                 {t('contact')}
                             </Link>
@@ -593,12 +593,12 @@ export default function Navbar() {
                         <div className="shrink-0 space-y-4 border-t border-white/10 px-5 py-5 md:px-8">
                             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/50">{t('getInTouch')}</p>
                             <div className="flex flex-col gap-1 text-sm">
-                                <a href={telHref(phone)} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                                <a href={telHref(phone)} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
                                     <Phone size={18} aria-hidden="true" />
                                     <span className="sr-only">{t('phone')}: </span>
                                     {phone}
                                 </a>
-                                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
                                     <Mail size={18} aria-hidden="true" />
                                     <span className="sr-only">{t('email')}: </span>
                                     {email}
