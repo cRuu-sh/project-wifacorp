@@ -32,7 +32,7 @@ export default function WorkPage() {
                 title={t('heroTitle')}
                 subtitle={t('heroSubtitle', { since: firstYear })}
                 crumb={tNav('projects')}
-                image={{ src: '/portofolio-2.png' }}
+                image={{ src: '/portofolio-2.jpg' }}
             />
 
             {/* DAFTAR PEKERJAAN */}

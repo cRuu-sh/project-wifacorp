@@ -94,10 +94,10 @@ function BusinessContent() {
                                         <div className="relative">
                                                                                         <div className="relative h-[320px] md:h-[400px] rounded-card overflow-hidden bg-surface">
                                                 <Image
-                                                    src="/konstruksi.png"
+                                                    src="/konstruksi.jpg"
                                                     alt={tBusiness('units.construction.imageAlt')}
                                                     fill
-                                                    sizes="(min-width: 768px) 50vw, 100vw"
+                                                    sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 100vw"
                                                     className="object-cover"
                                                 />
                                             </div>
@@ -115,7 +115,7 @@ function BusinessContent() {
                                                 src="/agrobisnis.jpg"
                                                 alt={tBusiness('units.agribusiness.imageAlt')}
                                                 fill
-                                                sizes="(min-width: 768px) 50vw, 100vw"
+                                                sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 100vw"
                                                 className="object-cover"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 to-transparent flex items-end p-6 md:p-8">

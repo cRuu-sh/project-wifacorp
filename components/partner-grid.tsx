@@ -52,7 +52,7 @@ export default function PartnerGrid({ partners }: { partners: Partner[] }) {
                                 src={p.logo}
                                 alt={p.name ?? t('logoAlt')}
                                 fill
-                                sizes="(min-width: 1024px) 200px, (min-width: 640px) 25vw, 33vw"
+                                sizes="(min-width: 1024px) 180px, (min-width: 640px) 25vw, 33vw"
                                 className="object-contain grayscale transition duration-300 group-hover:grayscale-0"
                             />
                         </div>

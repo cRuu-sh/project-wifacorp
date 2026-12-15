@@ -15,8 +15,8 @@ import { FOUNDED_YEAR, yearsOfExperience } from '@/lib/company';
 
 // Galeri: hanya proyek yang punya foto asli di public/. Lokasi tidak ditampilkan karena sumbernya sama dengan judul.
 const GALLERY = [
-  { key: 'housingLake', img: '/portofolio-1.png' },
-  { key: 'airportRoof', img: '/portofolio-2.png' },
+  { key: 'housingLake', img: '/portofolio-1.jpg' },
+  { key: 'airportRoof', img: '/portofolio-2.jpg' },
 ] as const
 
 export default function Home() {
@@ -53,7 +53,7 @@ export default function Home() {
         variant="home"
         title={tHero('title')}
         subtitle={tHero('subtitle')}
-        image={{ src: '/konstruksi.png' }}
+        image={{ src: '/konstruksi.jpg' }}
         videoSrc="/hero-video.mp4"
       />
 
@@ -69,7 +69,7 @@ export default function Home() {
                   src="/team.png"
                   alt={tAbout('imageAlt')}
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -127,7 +127,7 @@ export default function Home() {
               {
                 title: tBusiness('units.construction.title'),
                 desc: tBusiness('units.construction.desc'),
-                img: "/konstruksi.png",
+                img: "/konstruksi.jpg",
                 link: "/business?type=konstruksi"
               },
               {
@@ -204,7 +204,7 @@ export default function Home() {
                     src={project.img}
                     alt={tGallery(`items.${project.key}`)}
                     fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
