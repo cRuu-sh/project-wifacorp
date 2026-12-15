@@ -6,6 +6,7 @@ import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import PartnersSection from '@/components/partners-section'
 import ContactSection from '@/components/contact-section'
+import PageHero from '@/components/page-hero'
 import { accentBarClass, eyebrowClass, sectionTitleClass } from '@/lib/ui'
 import { workCategories, totalPackages, firstYear, formatYears } from '@/data/works'
 
@@ -26,24 +27,12 @@ export default function WorkPage() {
         <main className="bg-white min-h-screen text-ink">
             <Navbar />
 
-            {/* HERO SECTION - Background */}
-            <section className="relative h-[70vh] w-full overflow-hidden">
-
-                {/* Static Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0a1128] via-[#0d1a3a] to-[#0a1128]" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(227,30,36,0.12)_0%,_transparent_55%)]" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(227,30,36,0.08)_0%,_transparent_55%)]" />
-
-                {/* Teks Hero Center */}
-                <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 pt-16">
-                    <h1 className="text-white text-5xl sm:text-6xl md:text-8xl font-bold tracking-tight capitalize">
-                        {t('heroTitle')}
-                    </h1>
-                    <p className="mt-6 max-w-2xl text-base md:text-lg font-medium leading-relaxed text-white/80">
-                        {t('heroSubtitle', { since: firstYear })}
-                    </p>
-                </div>
-            </section>
+            <PageHero
+                title={t('heroTitle')}
+                subtitle={t('heroSubtitle', { since: firstYear })}
+                crumb={t('heroTitle')}
+                image={{ src: '/portofolio-2.png' }}
+            />
 
             {/* DAFTAR PEKERJAAN */}
             <section aria-labelledby="work-list-title" className="bg-white py-section md:py-section-lg">

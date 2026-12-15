@@ -11,6 +11,7 @@ import { Building2, Handshake, Lightbulb, Medal, ShieldCheck, Target, Compass } 
 import type { LucideIcon } from 'lucide-react'
 import PartnersSection from "@/components/partners-section"
 import ContactSection from "@/components/contact-section"
+import PageHero from '@/components/page-hero'
 import { accentBarClass, sectionTitleClass } from '@/lib/ui'
 
 const TAB_IDS = ['our-story', 'visi-misi', 'value', 'team', 'lisensi'] as const
@@ -80,6 +81,7 @@ function AboutContent() {
     const searchParams = useSearchParams()
     const [activeTab, setActiveTab] = useState<TabId>('our-story')
     const tAbout = useTranslations('About')
+    const tNav = useTranslations('Navbar')
 
     const tabs: { id: TabId; label: string }[] = [
         { id: 'our-story', label: tAbout('tabs.story') },
@@ -102,21 +104,15 @@ function AboutContent() {
         <main className="min-h-screen bg-white">
             <Navbar />
 
-            {/* BACKGROUND HERO WITH FIXED EFFECT */}
-            <section className="relative w-full overflow-hidden">
-                <div className="relative w-full min-h-[450px] md:h-[80vh] flex items-center justify-center text-center">
-
-                    {/* Static Background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#0a1128] via-[#0d1a3a] to-[#0a1128]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(227,30,36,0.12)_0%,_transparent_55%)]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(227,30,36,0.08)_0%,_transparent_55%)]" />
-
-                    <div className="relative z-10 px-6 pt-20 md:pt-0">
-                        <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white  capitalize">
-                            {tAbout('title')}
-                        </h1>
-                    </div>
-                </div>
+            {/* HERO + BOX KONTEN (OVERLAP) */}
+            <div className="relative w-full">
+                <PageHero
+                    title={tAbout('title')}
+                    subtitle={tAbout('subtitle')}
+                    crumb={tNav('about')}
+                    image={{ src: '/about_bg.png' }}
+                    overlap
+                />
 
                 {/* WHITE CONTENT BOX (OVERLAP) */}
                 <div className="relative z-20 -mt-24 md:-mt-32 px-4 pb-4 md:px-8 md:pb-8 flex justify-center">
@@ -334,7 +330,7 @@ function AboutContent() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
 
             <PartnersSection />
 

@@ -9,11 +9,13 @@ import { useTranslations } from 'next-intl'
 import { Suspense } from 'react'
 import PartnersSection from "@/components/partners-section"
 import ContactSection from "@/components/contact-section"
+import PageHero from '@/components/page-hero'
 
 function BusinessContent() {
     const [activeTab, setActiveTab] = useState('konstruksi')
     const searchParams = useSearchParams()
     const tBusiness = useTranslations('Business')
+    const tNav = useTranslations('Navbar')
 
     const businessTabs = [
         { id: 'konstruksi', label: tBusiness('units.construction.title') },
@@ -33,22 +35,15 @@ function BusinessContent() {
         <main className="min-h-screen bg-white">
             <Navbar />
 
-            {/* BACKGROUND HERO WITH FIXED EFFECT */}
-            <section className="relative w-full overflow-hidden">
-                <div className="relative w-full min-h-[450px] md:h-[80vh] flex items-center justify-center text-center">
-
-                    {/* Static Background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#0a1128] via-[#0d1a3a] to-[#0a1128]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(227,30,36,0.12)_0%,_transparent_55%)]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(227,30,36,0.08)_0%,_transparent_55%)]" />
-
-                    {/* Teks di Atas Gambar */}
-                    <div className="relative z-10 px-6">
-                        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white  capitalize">
-                            {tBusiness('title')}
-                        </h1>
-                    </div>
-                </div>
+            {/* HERO + BOX KONTEN (OVERLAP) */}
+            <div className="relative w-full">
+                <PageHero
+                    title={tBusiness('title')}
+                    subtitle={tBusiness('subtitle')}
+                    crumb={tNav('business')}
+                    image={{ src: '/bg_bisnis.png' }}
+                    overlap
+                />
 
                 {/* KONTEN PUTIH (OVERLAP) */}
                 <div className="relative z-20 -mt-16 md:-mt-32 p-4 md:p-8 flex justify-center">
@@ -195,7 +190,7 @@ function BusinessContent() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
 
             <PartnersSection />
 

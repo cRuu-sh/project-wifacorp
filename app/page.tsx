@@ -3,10 +3,12 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Footer from "@/components/footer"
 import Navbar from "@/components/navbar"
 import PartnersSection from "@/components/partners-section"
 import ContactSection from "@/components/contact-section"
+import PageHero from '@/components/page-hero'
 import { useTranslations } from 'next-intl';
 import { accentBarClass, buttonClass, sectionTitleClass } from '@/lib/ui';
 
@@ -15,6 +17,7 @@ export default function Home() {
   const targetYear = 34
   const tAbout = useTranslations('About');
   const tBusiness = useTranslations('Business');
+  const tHero = useTranslations('Hero');
 
   // Efek counter buat angka tahun
   useEffect(() => {
@@ -38,19 +41,13 @@ export default function Home() {
       {/* Navbar */}
       <Navbar />
 
-      <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-        {/* Static Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0f1e] via-[#0d1b3e] to-[#0a1628]" />
-        {/* Subtle overlay texture */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(30,80,160,0.25)_0%,_transparent_60%)]" />
-
-        {/* Teks Utama */}
-        <div className="relative z-10 text-center px-6">
-          <h1 className="text-xl sm:text-4xl md:text-6xl lg:text-7xl font-bold capitalize tracking-tight leading-tight text-white">
-            PT WIFACORP Tbk
-          </h1>
-        </div>
-      </section>
+      <PageHero
+        variant="home"
+        title="PT WIFACORP Tbk"
+        subtitle={tHero('subtitle')}
+        image={{ src: '/konstruksi.png' }}
+        videoSrc="/hero-video.mp4"
+      />
 
       {/* ABOUT SECTION */}
       <section id="about" className="bg-white py-section md:py-section-lg">
@@ -95,7 +92,7 @@ export default function Home() {
 
               <Link href="/about" className={buttonClass('secondary', 'group mt-2')}>
                 {tAbout('cta')}
-                <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -169,9 +166,7 @@ export default function Home() {
 
                 <Link href={item.link} className={buttonClass('secondaryOnDark', 'mt-auto')}>
                   {tBusiness('cta')}
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
-                  </svg>
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </li>
             ))}
