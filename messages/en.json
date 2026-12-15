@@ -5,7 +5,7 @@
     "business": "WIFA Business",
     "leadership": "Leadership",
     "partners": "WIFA Partners",
-    "careers": "WIFA Careers",
+    "projects": "WIFA Projects",
     "contact": "Contact Us",
     "story": "Our Story",
     "visionMission": "Vision & Mission",
@@ -44,7 +44,7 @@
     }
   },
   "Hero": {
-    "title": "PT WIFACORP Media Nusantara",
+    "title": "WIFACORP",
     "subtitle": "Building the Future Together",
     "cta": "Learn More",
     "ctaContact": "Contact Us"
@@ -128,8 +128,10 @@
         "title": "Construction",
         "desc": "Committed to delivering the best results in construction and modern infrastructure.",
         "heading": "Integrated Infrastructure & Construction Solutions",
-        "item1": "Building Construction", "item2": "Public Facilities",
-        "item3": "Large-Scale Renovation", "item4": "Material Management"
+        "item1": "Building Construction",
+        "item2": "Public Facilities",
+        "item3": "Large-Scale Renovation",
+        "item4": "Material Management"
       },
       "agribusiness": {
         "title": "Agribusiness",
@@ -142,15 +144,21 @@
         "title": "Material Supplier",
         "desc": "Supplying quality materials to meet diverse project needs at scale.",
         "heading": "General Trading & Supply",
-        "tag1": "Natural Materials", "tag2": "Technical Equipment",
-        "tag3": "Spare Parts", "tag4": "Logistics"
+        "tag1": "Natural Materials",
+        "tag2": "Technical Equipment",
+        "tag3": "Spare Parts",
+        "tag4": "Logistics"
       },
       "healthcare": {
         "title": "Healthcare",
         "desc": "Trusted healthcare services with modern facilities and professional experts.",
-        "box1Title": "Medical Devices", "box1Desc": "Hospital Equipment Procurement",
-        "box2Title": "Pharma", "box2Desc": "Pharmaceutical & Medicine Distribution",
-        "box3Title": "Services", "box3Desc": "Medical Facility Consulting & Management"
+        "heading": "PT <brand>WIFA</brand> Medistra Nusantara",
+        "box1Title": "Medical Devices",
+        "box1Desc": "Hospital Equipment Procurement",
+        "box2Title": "Pharma",
+        "box2Desc": "Pharmaceutical & Medicine Distribution",
+        "box3Title": "Services",
+        "box3Desc": "Medical Facility Consulting & Management"
       }
     }
   },

@@ -34,7 +34,7 @@ export default function Footer() {
                                     { name: tNav('about'), href: '/about' },
                                     { name: tNav('business'), href: '/business' },
                                     { name: tNav('partners'), href: '/#partner' },
-                                    { name: tNav('careers'), href: '/work' },
+                                    { name: tNav('projects'), href: '/work' },
                                     { name: tNav('contact'), href: '/#contact' },
                                 ].map((item) => (
                                     <li key={item.name}>
@@ -93,7 +93,7 @@ export default function Footer() {
             <div className="bg-navy-950 text-white py-6">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <p className="text-sm text-white/70">
-                        © {new Date().getFullYear()} WIFACORP Corporation. {t('rights')}.
+                        © {new Date().getFullYear()} WIFACORP. {t('rights')}.
                     </p>
                 </div>
             </div>

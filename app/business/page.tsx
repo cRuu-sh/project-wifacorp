@@ -166,7 +166,7 @@ function BusinessContent() {
                                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
                                     <div className="max-w-4xl mx-auto text-center space-y-8">
                                         <h2 className="font-display text-h2 font-bold text-ink">
-                                            PT <span className="text-brand-600">  WIFACORP </span> Medistra Nusantara
+                                            {tBusiness.rich('units.healthcare.heading', { brand: (chunks) => <span className="text-brand-600">{chunks}</span> })}
                                         </h2>
                                         <p className="text-body leading-relaxed text-lg">
                                             Divisi kesehatan kami berfokus pada penyediaan alat kesehatan dan layanan medis yang kredibel. Kami berkomitmen untuk meningkatkan kualitas hidup masyarakat melalui distribusi produk medis yang standar internasional.

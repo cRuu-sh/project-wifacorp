@@ -92,7 +92,7 @@ export default function Navbar() {
             })),
             highlight: { title: t('panel.partners.title'), desc: t('panel.partners.desc'), cta: t('panel.partners.cta') },
         },
-        { key: 'careers', label: t('careers'), href: '/work' },
+        { key: 'projects', label: t('projects'), href: '/work' },
     ]
 
     const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))

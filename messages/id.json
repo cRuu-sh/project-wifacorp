@@ -5,7 +5,7 @@
     "business": "Bisnis WIFA",
     "leadership": "Kepemimpinan",
     "partners": "Mitra WIFA",
-    "careers": "Karir WIFA",
+    "projects": "Pekerjaan WIFA",
     "contact": "Kontak Kami",
     "story": "Cerita Kami",
     "visionMission": "Visi & Misi",
@@ -44,7 +44,7 @@
     }
   },
   "Hero": {
-    "title": "PT WIFACORP Media Nusantara",
+    "title": "WIFACORP",
     "subtitle": "Membangun Masa Depan Bersama",
     "cta": "Pelajari Lebih Lanjut",
     "ctaContact": "Hubungi Kami"
@@ -128,8 +128,10 @@
         "title": "Konstruksi",
         "desc": "Berkomitmen menghadirkan hasil terbaik di bidang konstruksi dan infrastruktur modern.",
         "heading": "Solusi Infrastruktur & Konstruksi Terpadu",
-        "item1": "Pembangunan Gedung", "item2": "Fasilitas Publik",
-        "item3": "Renovasi Skala Besar", "item4": "Manajemen Material"
+        "item1": "Pembangunan Gedung",
+        "item2": "Fasilitas Publik",
+        "item3": "Renovasi Skala Besar",
+        "item4": "Manajemen Material"
       },
       "agribusiness": {
         "title": "Agrobisnis",
@@ -142,15 +144,21 @@
         "title": "Material Supplier",
         "desc": "Menyediakan berbagai material berkualitas untuk memenuhi kebutuhan proyek secara luas.",
         "heading": "General Trading & Supply",
-        "tag1": "Material Alam", "tag2": "Alat Teknik",
-        "tag3": "Suku Cadang", "tag4": "Logistik"
+        "tag1": "Material Alam",
+        "tag2": "Alat Teknik",
+        "tag3": "Suku Cadang",
+        "tag4": "Logistik"
       },
       "healthcare": {
         "title": "Kesehatan",
         "desc": "Pelayanan kesehatan terpercaya dengan fasilitas modern dan tenaga ahli profesional.",
-        "box1Title": "Alkes", "box1Desc": "Pengadaan Alat Kesehatan Rumah Sakit",
-        "box2Title": "Pharma", "box2Desc": "Distribusi Farmasi & Obat-obatan",
-        "box3Title": "Layanan", "box3Desc": "Konsultasi & Manajemen Fasilitas Medis"
+        "heading": "PT <brand>WIFA</brand> Medistra Nusantara",
+        "box1Title": "Alkes",
+        "box1Desc": "Pengadaan Alat Kesehatan Rumah Sakit",
+        "box2Title": "Pharma",
+        "box2Desc": "Distribusi Farmasi & Obat-obatan",
+        "box3Title": "Layanan",
+        "box3Desc": "Konsultasi & Manajemen Fasilitas Medis"
       }
     }
   },

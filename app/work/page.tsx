@@ -22,6 +22,7 @@ const gridCols = (n: number) => GRID_COLS[n] ?? 'sm:grid-cols-2 lg:grid-cols-3'
 
 export default function WorkPage() {
     const t = useTranslations('Work');
+    const tNav = useTranslations('Navbar');
 
     return (
         <main className="bg-white min-h-screen text-ink">
@@ -30,7 +31,7 @@ export default function WorkPage() {
             <PageHero
                 title={t('heroTitle')}
                 subtitle={t('heroSubtitle', { since: firstYear })}
-                crumb={t('heroTitle')}
+                crumb={tNav('projects')}
                 image={{ src: '/portofolio-2.png' }}
             />
 

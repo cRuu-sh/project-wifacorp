@@ -43,7 +43,7 @@ export default function Home() {
 
       <PageHero
         variant="home"
-        title="PT WIFACORP Tbk"
+        title={tHero('title')}
         subtitle={tHero('subtitle')}
         image={{ src: '/konstruksi.png' }}
         videoSrc="/hero-video.mp4"
