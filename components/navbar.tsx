@@ -8,6 +8,8 @@ import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight, ChevronDown, Mail, Phone, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { partnerCategories } from '@/data/partners'
+import { telHref } from '@/lib/contact-validation'
 
 type NavLink = { label: string; href: string; desc?: string }
 type NavGroup = {
@@ -22,13 +24,13 @@ const OPEN_DELAY = 120
 const CLOSE_DELAY = 180
 const DRAWER_ID = 'mobile-nav-drawer'
 const panelId = (key: string) => `nav-panel-${key}`
-const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 export default function Navbar() {
     const t = useTranslations('Navbar')
     const tBusiness = useTranslations('Business')
     const tContact = useTranslations('Contact')
+    const tPartners = useTranslations('Partners')
     const locale = useLocale()
     const pathname = usePathname()
     const reduceMotion = useReducedMotion()
@@ -79,7 +81,17 @@ export default function Navbar() {
             ],
             highlight: { title: t('panel.business.title'), desc: t('panel.business.desc'), cta: t('panel.business.cta') },
         },
-        { key: 'partners', label: t('partners'), href: '/partners' },
+        {
+            key: 'partners',
+            label: t('partners'),
+            href: '/partners',
+            links: partnerCategories.map((c) => ({
+                label: tPartners(`categories.${c.key}`),
+                href: `/partners#${c.anchor}`,
+                desc: t('partnerCount', { count: c.partners.length }),
+            })),
+            highlight: { title: t('panel.partners.title'), desc: t('panel.partners.desc'), cta: t('panel.partners.cta') },
+        },
         { key: 'careers', label: t('careers'), href: '/work' },
     ]
 

@@ -1,40 +1,28 @@
-import emailjs from '@emailjs/browser'
+// Klien form kontak: kirim ke route handler /api/contact.
+// Kredensial EmailJS / Google Sheets hanya dibaca di server dari environment variable.
 
-const EMAILJS_SERVICE_ID  = 'service_htlwt4j'      // ganti setelah daftar
-const EMAILJS_TEMPLATE_ID = 'template_gkchgda'     // ganti setelah daftar
-const EMAILJS_PUBLIC_KEY  = 'kNhF1NcKIhiWzoIvN'        // ganti setelah daftar
-const GSHEET_ENDPOINT     = 'https://script.google.com/macros/s/AKfycbwDGAywEYETumGW6dpwx7FwqSnUaEIfZB9rQo1j_4pgBTZYfne2Y76GeCDvZ3H2fehQdQ/exec'   
+import type { ContactFieldErrors, ContactPayload } from './contact-validation'
 
-export type ContactPayload = {
-  name: string
-  email: string
-  message: string
-}
+export type { ContactPayload } from './contact-validation'
 
-export async function sendContact(payload: ContactPayload): Promise<void> {
+export type ContactErrorCode = 'validation' | 'rateLimited' | 'unavailable' | 'sendFailed' | 'network'
+
+export type ContactResult =
+  | { ok: true }
+  | { ok: false; error: ContactErrorCode; fields?: ContactFieldErrors }
+
+export async function sendContact(payload: ContactPayload & { website?: string }): Promise<ContactResult> {
   try {
-    // Primary: EmailJS
-    await emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_ID,
-      {
-        from_name: payload.name,
-        from_email: payload.email,
-        message: payload.message,
-        to_email: 'wifacorp.dev@gmail.com',
-      },
-      EMAILJS_PUBLIC_KEY
-    )
-  } catch (emailErr) {
-    console.warn('[EmailJS] failed, falling back to GSheets:', emailErr)
-
-    // Fallback: Google Sheets
-    const res = await fetch(GSHEET_ENDPOINT, {
+    const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     })
+    if (res.ok) return { ok: true }
 
-    if (!res.ok) throw new Error('Both EmailJS and GSheets fallback failed.')
+    const body = (await res.json().catch(() => ({}))) as { error?: ContactErrorCode; fields?: ContactFieldErrors }
+    return { ok: false, error: body.error ?? 'sendFailed', fields: body.fields }
+  } catch {
+    return { ok: false, error: 'network' }
   }
 }

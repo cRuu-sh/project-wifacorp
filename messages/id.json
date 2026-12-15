@@ -16,6 +16,7 @@
     "agribusiness": "Agrobisnis",
     "trading": "Material Supplier",
     "healthcare": "Kesehatan",
+    "partnerCount": "{count} mitra",
     "mainNav": "Navigasi utama",
     "menu": "Menu",
     "openMenu": "Buka menu",
@@ -34,6 +35,11 @@
         "title": "Bisnis WIFACORP",
         "desc": "Empat lini usaha: konstruksi, agrobisnis, material supplier, dan kesehatan.",
         "cta": "Lihat Semua Bisnis"
+      },
+      "partners": {
+        "title": "Mitra WIFACORP",
+        "desc": "Jaringan pemasok, distributor, dan mitra strategis yang mendukung setiap lini usaha.",
+        "cta": "Lihat Semua Mitra"
       }
     }
   },
@@ -171,7 +177,26 @@
     "submit": "Kirim Pesan",
     "address": "Jl. Fatmawati, No. 60A, Kota Pangkalpinang, Prov. Kep. Bangka Belitung",
     "email": "nusantara@wifacorp.com",
-    "phone": "+62 21 797 5311"
+    "phone": "+62 21 797 5311",
+    "infoAddress": "Alamat",
+    "infoPhone": "Telepon",
+    "infoEmail": "Email",
+    "sending": "Mengirim...",
+    "success": "Pesan terkirim. Kami akan segera menghubungi Anda.",
+    "honeypotLabel": "Jangan isi kolom ini",
+    "validation": {
+      "required": "Wajib diisi.",
+      "tooShort": "Minimal {min} karakter.",
+      "tooLong": "Maksimal {max} karakter.",
+      "invalidEmail": "Format email tidak valid."
+    },
+    "errors": {
+      "validation": "Periksa kembali isian yang ditandai.",
+      "rateLimited": "Terlalu banyak percobaan. Silakan coba lagi dalam beberapa menit.",
+      "unavailable": "Formulir sedang tidak tersedia. Silakan hubungi kami melalui email.",
+      "sendFailed": "Pesan gagal dikirim. Silakan coba lagi.",
+      "network": "Koneksi bermasalah. Periksa jaringan Anda lalu coba lagi."
+    }
   },
   "Footer": {
     "rights": "Hak Cipta Terpelihara",

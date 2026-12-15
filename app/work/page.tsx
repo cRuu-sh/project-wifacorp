@@ -4,36 +4,13 @@ import { useState, useMemo, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
-import Image from 'next/image'
-import Link from 'next/link'
+import PartnersSection from '@/components/partners-section'
+import ContactSection from '@/components/contact-section'
 import { allProjectsData } from '@/data/projectsData'
-import { sendContact } from '@/lib/contact'
 
 
 export default function WorkHistory() {
     const t = useTranslations('Work');
-    const tPartners = useTranslations('Partners')
-    const tContact = useTranslations('Contact')
-    const tMaintenance = useTranslations('Maintenance')
-
-    const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setStatus('loading')
-        try {
-            await sendContact(formData)
-            setStatus('success')
-            setFormData({ name: '', email: '', message: '' })
-        } catch {
-            setStatus('error')
-        }
-    }
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setFormData(prev => ({ ...prev, [e.target.id]: e.target.value }))
-    }
 
     // --- 1. DEKLARASI STATE DULU (Ini fondasi) ---
     const [showAll, setShowAll] = useState(false);
@@ -152,192 +129,9 @@ export default function WorkHistory() {
                 </div>
             </section>
 
-            {/* PARTNERS SECTION - WRAPPED FOR MAINTENANCE */}
-            <div className="relative">
+            <PartnersSection />
 
-                {/* PARTNERS SECTION */}
-                <section id="partner" className="relative bg-white py-24 border-t border-gray-100">
-                    <div className="max-w-7xl mx-auto px-6">
-
-                        {/* Heading Partner */}
-                        <div className="text-center mb-20">
-                            <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tighter capitalize italic leading-none mb-6">
-                                {tPartners('title')} <span>{tPartners('titleHighlight')}</span>
-                            </h2>
-                            <div className="h-1.5 bg-red-600 w-24 mx-auto mb-10"></div>
-                            <p className="text-gray-500 font-medium max-w-2xl mx-auto text-lg leading-relaxed">
-                                {tPartners('description')}</p>
-                        </div>
-
-                        {/* Partners Grid */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-12 items-center justify-center max-w-6xl mx-auto mb-20">
-                            {[1, 2, 3, 4, 5, 6].map((num) => (
-                                <div
-                                    key={num}
-                                    className="flex justify-center transition-all duration-500 transform hover:scale-110 group"
-                                >
-                                    <div className="relative h-12 md:h-16 w-full">
-                                        <Image
-                                            src={`/partner-${num}.png`}
-                                            alt={`Partner ${num}`}
-                                            fill
-                                            className="object-contain transition-all duration-500 opacity-80 group-hover:opacity-100"
-                                        />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Button See All Partners */}
-                        <div className="flex justify-center">
-                            <Link href="/partners">
-                                <button className="group relative inline-flex items-center gap-3 bg-gray-900 text-white font-black px-10 py-4 rounded-xl overflow-hidden transition-all duration-300 hover:bg-red-600 uppercase tracking-[0.2em] text-xs">
-                                    <span className="relative z-10">{tPartners('cta')}</span>
-                                    <span className="relative z-10 group-hover:translate-x-2 transition-transform duration-300">→</span>
-                                </button>
-                            </Link>
-                        </div>
-
-                    </div>
-                </section>
-
-                {/* Maintenance Overlay */}
-                <div className="absolute inset-0 z-20 backdrop-blur-[3px] bg-white/75 flex flex-col items-center justify-center gap-4 pointer-events-none select-none">
-                    <div className="flex flex-col items-center text-center px-6">
-                        <span className="text-4xl mb-4">🔧</span>
-                        <span className="text-xs font-black uppercase tracking-[0.25em] text-red-600 mb-2">
-                            {tMaintenance('label')}
-                        </span>
-                        <h3 className="text-2xl md:text-3xl font-black text-gray-900 italic tracking-tighter mb-2">
-                            {tMaintenance('title')}
-                        </h3>
-                        <p className="text-gray-500 text-sm font-medium">
-                            {tMaintenance('desc')}
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-            {/* CONTACT SECTION */}
-            <section id="contact" className="relative bg-gradient-to-br from-red-800 via-red-600 to-red-700 py-20 md:py-32 px-6 overflow-hidden">
-                <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-black/20 rounded-full blur-3xl"></div>
-
-                <div className="relative z-10 max-w-7xl mx-auto px-6">
-                    {/* Heading */}
-                    <div className="text-center mb-20">
-                        <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter capitalize italic leading-none mb-6">
-                            {tContact('title')} <span className="text-white-900/30">{tContact('titleHighlight')}</span>
-                        </h2>
-                        <div className="h-2 bg-white w-24 mx-auto mb-8"></div>
-                        <p className="text-white/90 font-bold text-lg max-w-2xl mx-auto leading-relaxed">
-                            {tContact('description')}
-                        </p>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-16 items-start">
-                        {/* Formulir Kontak */}
-                        <div className="bg-white rounded-[2.5rem] shadow-2xl p-10 md:p-12 transform hover:-translate-y-2 transition-all duration-500 border border-white/20">
-                            <form className="space-y-6" onSubmit={handleSubmit}>
-                                <div className="grid md:grid-cols-2 gap-6">
-                                    <div className="space-y-2">
-                                        <label htmlFor="name" className="block text-gray-900 font-black capitalize text-xs tracking-widest ml-2">{tContact('nameLabel')}</label>
-                                        <input
-                                            type="text"
-                                            id="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            required
-                                            placeholder={tContact('namePlaceholder')}
-                                            className="w-full px-6 py-4 rounded-2xl bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white focus:outline-none transition-all font-medium text-gray-900"
-                                        />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <label htmlFor="email" className="block text-gray-900 font-black capitalize text-xs tracking-widest ml-2">{tContact('emailLabel')}</label>
-                                        <input
-                                            type="email"
-                                            id="email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            required
-                                            placeholder={tContact('emailPlaceholder')}
-                                            className="w-full px-6 py-4 rounded-2xl bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white focus:outline-none transition-all font-medium text-gray-900"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <label htmlFor="message" className="block text-gray-900 font-black capitalize text-xs tracking-widest ml-2">{tContact('messageLabel')}</label>
-                                    <textarea
-                                        id="message"
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        required
-                                        rows={4}
-                                        placeholder={tContact('messagePlaceholder')}
-                                        className="w-full px-6 py-4 rounded-2xl bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white focus:outline-none transition-all font-medium text-gray-900 resize-none"
-                                    ></textarea>
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    disabled={status === 'loading'}
-                                    className="w-full bg-red-600 text-white font-black py-5 rounded-2xl hover:bg-gray-900 transition-all duration-300 shadow-xl capitalize tracking-[0.3em] text-sm group disabled:opacity-60 disabled:cursor-not-allowed"
-                                >
-                                    {status === 'loading' ? 'Mengirim...' : tContact('submit')}
-                                    <span className="inline-block ml-3 group-hover:translate-x-2 transition-transform">→</span>
-                                </button>
-
-                                {status === 'success' && (
-                                    <p className="text-green-600 text-sm font-bold text-center pt-2">
-                                        ✓ Pesan terkirim! Kami akan segera menghubungi Anda.
-                                    </p>
-                                )}
-                                {status === 'error' && (
-                                    <p className="text-red-500 text-sm font-bold text-center pt-2">
-                                        ✗ Gagal mengirim. Silakan coba lagi.
-                                    </p>
-                                )}
-                            </form>
-                        </div>
-
-                        {/* Info Kontak */}
-                        <div className="text-white lg:pt-8 space-y-12">
-                            <div className="space-y-6">
-                                <h3 className="text-3xl md:text-4xl font-black capitalize italic tracking-tighter leading-tight">
-                                    {tContact('directTitle')}
-                                </h3>
-                                <p className="text-white/80 font-medium text-lg max-w-md">
-                                    {tContact('directDesc')}
-                                </p>
-                            </div>
-
-                            <div className="space-y-6">
-                                {[
-                                    {
-                                        icon: <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />,
-                                        text: tContact('address')
-                                    },
-                                    {
-                                        icon: <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />,
-                                        text: tContact('email')
-                                    }
-                                ].map((item, idx) => (
-                                    <div key={idx} className="flex items-center gap-6 group cursor-pointer">
-                                        <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-white group-hover:scale-110 transition-all duration-300">
-                                            <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 fill-white group-hover:fill-red-600 transition-colors" viewBox="0 0 24 24">
-                                                {item.icon}
-                                            </svg>
-                                        </div>
-                                        <span className="font-bold text-lg tracking-tight group-hover:text-gray-900/60 transition-colors">{item.text}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <ContactSection />
 
             <Footer />
         </main>
