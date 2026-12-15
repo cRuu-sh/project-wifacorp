@@ -79,7 +79,7 @@ function BusinessContent() {
                                                 {tBusiness('units.construction.heading')}
                                             </h2>
                                             <p className="text-body leading-relaxed text-lg">
-                                                Divisi konstruksi <span className="text-brand-600 font-bold">WIFACORP</span> memiliki spesialisasi dalam pengadaan barang dan jasa konstruksi berkualitas tinggi. Kami mengintegrasikan teknologi terkini dengan manajemen proyek yang disiplin untuk menghasilkan bangunan yang kokoh dan estetis.
+                                                {tBusiness.rich('units.construction.body', { brand: (chunks) => <span className="text-brand-600 font-bold">{chunks}</span> })}
                                             </p>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                                                 {[tBusiness('units.construction.item1'), tBusiness('units.construction.item2'), tBusiness('units.construction.item3'), tBusiness('units.construction.item4')].
@@ -128,12 +128,12 @@ function BusinessContent() {
                                                 {tBusiness('units.agribusiness.heading')}
                                             </h2>
                                             <p className="text-body leading-relaxed text-lg">
-                                                Melalui pendekatan agrikultur modern, kami mengelola komoditas unggulan yang mendukung ekonomi lokal dan nasional. Fokus kami adalah pada efisiensi rantai pasok dan kualitas hasil bumi yang kompetitif untuk pasar domestik maupun industri.
+                                                {tBusiness('units.agribusiness.body')}
                                             </p>
                                             <div className="bg-navy-950 p-6 md:p-8 rounded-card text-white">
                                                 <h4 className="text-brand-400 text-xs font-semibold uppercase tracking-[0.14em] mb-2">{tBusiness('units.agribusiness.coreFocusLabel')}
                                                 </h4>
-                                                <p className="text-white/80">Pengelolaan Lahan Produktif, Distribusi Komoditas Utama, dan Implementasi Teknologi Tani Modern.</p>
+                                                <p className="text-white/80">{tBusiness('units.agribusiness.coreFocus')}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -148,7 +148,7 @@ function BusinessContent() {
                                     </h2>
                                     <div className="max-w-4xl mx-auto bg-surface p-6 md:p-12 rounded-card border border-line">
                                         <p className="font-display text-h3 font-medium text-ink mb-8">
-                                            "Menyediakan akses material berkualitas tinggi dan solusi pengadaan barang yang efisien untuk mendukung skala bisnis nasional."
+                                            &ldquo;{tBusiness('units.trading.quote')}&rdquo;
                                         </p>
                                         <div className="flex flex-wrap justify-center gap-3">
                                             {[tBusiness('units.trading.tag1'), tBusiness('units.trading.tag2'), tBusiness('units.trading.tag3'), tBusiness('units.trading.tag4')]
@@ -170,7 +170,7 @@ function BusinessContent() {
                                             {tBusiness.rich('units.healthcare.heading', { brand: (chunks) => <span className="text-brand-600">{chunks}</span> })}
                                         </h2>
                                         <p className="text-body leading-relaxed text-lg">
-                                            Divisi kesehatan kami berfokus pada penyediaan alat kesehatan dan layanan medis yang kredibel. Kami berkomitmen untuk meningkatkan kualitas hidup masyarakat melalui distribusi produk medis yang standar internasional.
+                                            {tBusiness('units.healthcare.body')}
                                         </p>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                                             {[

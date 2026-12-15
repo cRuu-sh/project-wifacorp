@@ -3,7 +3,6 @@
     "home": "Beranda",
     "about": "Tentang WIFA",
     "business": "Bisnis WIFA",
-    "leadership": "Kepemimpinan",
     "partners": "Mitra WIFA",
     "projects": "Pekerjaan WIFA",
     "contact": "Kontak Kami",
@@ -41,13 +40,12 @@
         "desc": "Jaringan pemasok, distributor, dan mitra strategis yang mendukung setiap lini usaha.",
         "cta": "Lihat Semua Mitra"
       }
-    }
+    },
+    "breadcrumb": "Jejak halaman"
   },
   "Hero": {
     "title": "WIFACORP",
-    "subtitle": "Membangun Masa Depan Bersama",
-    "cta": "Pelajari Lebih Lanjut",
-    "ctaContact": "Hubungi Kami"
+    "subtitle": "Membangun Masa Depan Bersama"
   },
   "About": {
     "title": "Tentang WIFACORP",
@@ -129,6 +127,7 @@
         "title": "Konstruksi",
         "desc": "Berkomitmen menghadirkan hasil terbaik di bidang konstruksi dan infrastruktur modern.",
         "heading": "Solusi Infrastruktur & Konstruksi Terpadu",
+        "body": "Divisi konstruksi <brand>WIFACORP</brand> memiliki spesialisasi dalam pengadaan barang dan jasa konstruksi berkualitas tinggi. Kami mengintegrasikan teknologi terkini dengan manajemen proyek yang disiplin untuk menghasilkan bangunan yang kokoh dan estetis.",
         "item1": "Pembangunan Gedung",
         "item2": "Fasilitas Publik",
         "item3": "Renovasi Skala Besar",
@@ -140,13 +139,16 @@
         "desc": "Menyediakan solusi terpadu untuk kebutuhan pertanian dan hasil bumi yang berkelanjutan.",
         "imageCaption": "Ketahanan Pangan Berkelanjutan",
         "heading": "Optimalisasi Sektor Agrobisnis",
+        "body": "Melalui pendekatan agrikultur modern, kami mengelola komoditas unggulan yang mendukung ekonomi lokal dan nasional. Fokus kami adalah pada efisiensi rantai pasok dan kualitas hasil bumi yang kompetitif untuk pasar domestik maupun industri.",
         "coreFocusLabel": "Core Focus:",
+        "coreFocus": "Pengelolaan Lahan Produktif, Distribusi Komoditas Utama, dan Implementasi Teknologi Tani Modern.",
         "imageAlt": "Perkebunan dan lahan agrobisnis"
       },
       "trading": {
         "title": "Material Supplier",
         "desc": "Menyediakan berbagai material berkualitas untuk memenuhi kebutuhan proyek secara luas.",
         "heading": "General Trading & Supply",
+        "quote": "Menyediakan akses material berkualitas tinggi dan solusi pengadaan barang yang efisien untuk mendukung skala bisnis nasional.",
         "tag1": "Material Alam",
         "tag2": "Alat Teknik",
         "tag3": "Suku Cadang",
@@ -156,6 +158,7 @@
         "title": "Kesehatan",
         "desc": "Pelayanan kesehatan terpercaya dengan fasilitas modern dan tenaga ahli profesional.",
         "heading": "PT <brand>WIFA</brand> Medistra Nusantara",
+        "body": "Divisi kesehatan kami berfokus pada penyediaan alat kesehatan dan layanan medis yang kredibel. Kami berkomitmen untuk meningkatkan kualitas hidup masyarakat melalui distribusi produk medis yang standar internasional.",
         "box1Title": "Alkes",
         "box1Desc": "Pengadaan Alat Kesehatan Rumah Sakit",
         "box2Title": "Pharma",
@@ -210,7 +213,6 @@
     "titleHighlight": "Kami",
     "description": "Kami bangga bekerja sama dengan berbagai perusahaan dan organisasi ternama yang turut mendukung kami dalam memberikan layanan terbaik dan berkelanjutan bagi pelanggan kami.",
     "cta": "Lihat Selengkapnya",
-    "maintenance": "Informasi mitra akan segera hadir.",
     "categories": {
       "materialSuppliers": "Material Suppliers",
       "healthcare": "Healthcare Network",
@@ -256,17 +258,9 @@
     }
   },
   "Footer": {
-    "rights": "Hak Cipta Terpelihara",
-    "address": "Pangkalpinang, Bangka Belitung",
+    "copyright": "© {year} WIFACORP. Hak Cipta Terpelihara.",
     "description": "Kami berkomitmen untuk memberikan layanan terbaik dan berkelanjutan kepada pelanggan kami, didukung oleh tim profesional yang terpercaya.",
     "navigation": "Navigasi",
-    "follow": "Ikuti Kami",
-    "tba": "Segera Hadir",
-    "maintenance": "Informasi akan segera diperbarui."
-  },
-  "Maintenance": {
-    "label": "Maintenance",
-    "title": "Coming Soon",
-    "desc": "To Be Announced — Informasi akan segera hadir."
+    "follow": "Ikuti Kami"
   }
 }

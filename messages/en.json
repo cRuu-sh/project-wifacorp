@@ -3,7 +3,6 @@
     "home": "Home",
     "about": "About WIFA",
     "business": "WIFA Business",
-    "leadership": "Leadership",
     "partners": "WIFA Partners",
     "projects": "WIFA Projects",
     "contact": "Contact Us",
@@ -41,13 +40,12 @@
         "desc": "A network of suppliers, distributors, and strategic partners supporting every business line.",
         "cta": "View All Partners"
       }
-    }
+    },
+    "breadcrumb": "Breadcrumb"
   },
   "Hero": {
     "title": "WIFACORP",
-    "subtitle": "Building the Future Together",
-    "cta": "Learn More",
-    "ctaContact": "Contact Us"
+    "subtitle": "Building the Future Together"
   },
   "About": {
     "title": "About WIFACORP",
@@ -129,6 +127,7 @@
         "title": "Construction",
         "desc": "Committed to delivering the best results in construction and modern infrastructure.",
         "heading": "Integrated Infrastructure & Construction Solutions",
+        "body": "The <brand>WIFACORP</brand> construction division specializes in the procurement of high-quality goods and construction services. We combine current technology with disciplined project management to deliver buildings that are solid and well designed.",
         "item1": "Building Construction",
         "item2": "Public Facilities",
         "item3": "Large-Scale Renovation",
@@ -140,13 +139,16 @@
         "desc": "Providing integrated solutions for agricultural needs and sustainable produce.",
         "imageCaption": "Sustainable Food Security",
         "heading": "Agribusiness Sector Optimization",
+        "body": "Through a modern agricultural approach, we manage leading commodities that support the local and national economy. Our focus is supply chain efficiency and competitive produce quality for both domestic and industrial markets.",
         "coreFocusLabel": "Core Focus:",
+        "coreFocus": "Productive Land Management, Distribution of Key Commodities, and Implementation of Modern Farming Technology.",
         "imageAlt": "Plantation and agribusiness land"
       },
       "trading": {
         "title": "Material Supplier",
         "desc": "Supplying quality materials to meet diverse project needs at scale.",
         "heading": "General Trading & Supply",
+        "quote": "Providing access to high-quality materials and efficient procurement solutions to support business at a national scale.",
         "tag1": "Natural Materials",
         "tag2": "Technical Equipment",
         "tag3": "Spare Parts",
@@ -156,6 +158,7 @@
         "title": "Healthcare",
         "desc": "Trusted healthcare services with modern facilities and professional experts.",
         "heading": "PT <brand>WIFA</brand> Medistra Nusantara",
+        "body": "Our healthcare division focuses on providing credible medical equipment and medical services. We are committed to improving quality of life through the distribution of medical products that meet international standards.",
         "box1Title": "Medical Devices",
         "box1Desc": "Hospital Equipment Procurement",
         "box2Title": "Pharma",
@@ -210,7 +213,6 @@
     "titleHighlight": "Partners",
     "description": "We are proud to collaborate with renowned companies and organizations that support us in delivering the best and most sustainable services to our clients.",
     "cta": "View All Partners",
-    "maintenance": "Partner information will be available soon.",
     "categories": {
       "materialSuppliers": "Material Suppliers",
       "healthcare": "Healthcare Network",
@@ -256,17 +258,9 @@
     }
   },
   "Footer": {
-    "rights": "All Rights Reserved",
-    "address": "Pangkalpinang, Bangka Belitung",
+    "copyright": "© {year} WIFACORP. All Rights Reserved.",
     "description": "We are committed to delivering the best and most sustainable services to our clients, supported by a trusted team of professionals.",
     "navigation": "Navigation",
-    "follow": "Follow Us",
-    "tba": "Coming Soon",
-    "maintenance": "Information will be updated soon."
-  },
-  "Maintenance": {
-    "label": "Maintenance",
-    "title": "Coming Soon",
-    "desc": "To Be Announced — Information will be available soon."
+    "follow": "Follow Us"
   }
 }
