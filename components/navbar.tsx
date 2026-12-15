@@ -1,340 +1,604 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent, FocusEvent as ReactFocusEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useTranslations } from 'next-intl';
-import { ChevronDown, X, Mail, Phone, } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
+import { ArrowRight, ChevronDown, Mail, Phone, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+
+type NavLink = { label: string; href: string; desc?: string }
+type NavGroup = {
+    key: string
+    label: string
+    href: string
+    links?: NavLink[]
+    highlight?: { title: string; desc: string; cta: string }
+}
+
+const OPEN_DELAY = 120
+const CLOSE_DELAY = 180
+const DRAWER_ID = 'mobile-nav-drawer'
+const panelId = (key: string) => `nav-panel-${key}`
+const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 export default function Navbar() {
-    const t = useTranslations('Navbar'); // Sesuaikan namespace dengan JSON (Navbar/navbar)
+    const t = useTranslations('Navbar')
+    const tBusiness = useTranslations('Business')
+    const tContact = useTranslations('Contact')
+    const locale = useLocale()
+    const pathname = usePathname()
+    const reduceMotion = useReducedMotion()
+
     const [isScrolled, setIsScrolled] = useState(false)
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-    const [activeLocale, setActiveLocale] = useState('id');
-    const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
     const [isHidden, setIsHidden] = useState(false)
+    const [openPanel, setOpenPanel] = useState<string | null>(null)
+    const [drawerOpen, setDrawerOpen] = useState(false)
+    const [openMobileSub, setOpenMobileSub] = useState<string | null>(null)
+    const [prevPath, setPrevPath] = useState(pathname)
+
+    const headerRef = useRef<HTMLElement>(null)
+    const drawerRef = useRef<HTMLDivElement>(null)
+    const closeBtnRef = useRef<HTMLButtonElement>(null)
+    const hamburgerRef = useRef<HTMLButtonElement>(null)
+    const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+    const panelRefs = useRef<Record<string, HTMLDivElement | null>>({})
+    const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const openedBy = useRef<'hover' | 'click' | null>(null)
     const lastScrollY = useRef(0)
 
-    const navLinks = [
-        { name: 'home', href: '/' },
-        { name: 'about', href: '/about' },
-        { name: 'business', href: '/business' },
-        { name: 'partners', href: '/partners' },
-        { name: 'careers', href: '/work' },
-        { name: 'contact', href: '/#contact' },
+    const email = tContact('email')
+    const phone = tContact('phone')
+
+    const groups: NavGroup[] = [
+        {
+            key: 'about',
+            label: t('about'),
+            href: '/about',
+            links: [
+                { label: t('story'), href: '/about?tab=our-story' },
+                { label: t('visionMission'), href: '/about?tab=visi-misi' },
+                { label: t('value'), href: '/about?tab=value' },
+                { label: t('team'), href: '/about?tab=team' },
+                { label: t('license'), href: '/about?tab=lisensi' },
+            ],
+            highlight: { title: t('panel.about.title'), desc: t('panel.about.desc'), cta: t('panel.about.cta') },
+        },
+        {
+            key: 'business',
+            label: t('business'),
+            href: '/business',
+            links: [
+                { label: t('construction'), href: '/business?type=konstruksi', desc: tBusiness('units.construction.desc') },
+                { label: t('agribusiness'), href: '/business?type=agrobisnis', desc: tBusiness('units.agribusiness.desc') },
+                { label: t('trading'), href: '/business?type=perdagangan', desc: tBusiness('units.trading.desc') },
+                { label: t('healthcare'), href: '/business?type=kesehatan', desc: tBusiness('units.healthcare.desc') },
+            ],
+            highlight: { title: t('panel.business.title'), desc: t('panel.business.desc'), cta: t('panel.business.cta') },
+        },
+        { key: 'partners', label: t('partners'), href: '/partners' },
+        { key: 'careers', label: t('careers'), href: '/work' },
     ]
 
-    // State untuk kontrol dropdown desktop
-    const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+    const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
-    const menuStructure = {
-        about: [
-            { name: t('story'), href: '/about?tab=our-story' },
-            { name: t('visionMission'), href: '/about?tab=visi-misi' },
-            { name: t('value'), href: '/about?tab=value' },
-            { name: t('team'), href: '/about?tab=team' },
-            { name: t('license'), href: '/about?tab=lisensi' },
-        ],
-        business: [
-            { name: t('construction'), href: '/business?type=konstruksi' },
-            { name: t('agribusiness'), href: '/business?type=agrobisnis' },
-            { name: t('trading'), href: '/business?type=perdagangan' },
-            { name: t('healthcare'), href: '/business?type=kesehatan' },
-        ]
-    };
+    // Tutup panel & drawer saat route berpindah
+    if (prevPath !== pathname) {
+        setPrevPath(pathname)
+        setOpenPanel(null)
+        setDrawerOpen(false)
+    }
 
+    // Scroll: solid + auto-hide
     useEffect(() => {
-        const saved = localStorage.getItem('locale') || 'id';
-        setActiveLocale(saved);
-
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50)
+            const y = window.scrollY
+            setIsScrolled(y > 24)
+            setIsHidden(y > lastScrollY.current && y > 120)
+            lastScrollY.current = y
         }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+        const raf = requestAnimationFrame(handleScroll)
+        window.addEventListener('scroll', handleScroll, { passive: true })
+        return () => {
+            cancelAnimationFrame(raf)
+            window.removeEventListener('scroll', handleScroll)
+        }
     }, [])
+
+    useEffect(() => () => {
+        if (timer.current) clearTimeout(timer.current)
+    }, [])
+
+    // Panel desktop: Esc & klik di luar
+    useEffect(() => {
+        if (!openPanel) return
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return
+            const focusInside = headerRef.current?.contains(document.activeElement)
+            setOpenPanel(null)
+            if (focusInside) triggerRefs.current[openPanel]?.focus()
+        }
+        const onPointer = (e: PointerEvent) => {
+            if (!headerRef.current?.contains(e.target as Node)) setOpenPanel(null)
+        }
+        document.addEventListener('keydown', onKey)
+        document.addEventListener('pointerdown', onPointer)
+        return () => {
+            document.removeEventListener('keydown', onKey)
+            document.removeEventListener('pointerdown', onPointer)
+        }
+    }, [openPanel])
+
+    // Drawer: kunci scroll body, fokus awal, tutup saat lebar >= lg
+    useEffect(() => {
+        if (!drawerOpen) return
+        const prevOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        const raf = requestAnimationFrame(() => closeBtnRef.current?.focus())
+        const mq = window.matchMedia('(min-width: 1024px)')
+        const onMq = () => { if (mq.matches) setDrawerOpen(false) }
+        mq.addEventListener('change', onMq)
+        return () => {
+            document.body.style.overflow = prevOverflow
+            cancelAnimationFrame(raf)
+            mq.removeEventListener('change', onMq)
+        }
+    }, [drawerOpen])
+
+    const clearTimer = () => {
+        if (timer.current) {
+            clearTimeout(timer.current)
+            timer.current = null
+        }
+    }
+
+    const scheduleOpen = (key: string) => {
+        clearTimer()
+        timer.current = setTimeout(() => {
+            openedBy.current = 'hover'
+            setOpenPanel(key)
+        }, openPanel ? 0 : OPEN_DELAY)
+    }
+
+    const scheduleClose = () => {
+        clearTimer()
+        timer.current = setTimeout(() => setOpenPanel(null), CLOSE_DELAY)
+    }
+
+    const onTriggerClick = (key: string) => {
+        clearTimer()
+        if (openPanel === key && openedBy.current === 'hover') {
+            openedBy.current = 'click'
+            return
+        }
+        openedBy.current = 'click'
+        setOpenPanel(openPanel === key ? null : key)
+    }
+
+    const focusInPanel = (key: string, which: 'first' | 'last') => {
+        requestAnimationFrame(() => {
+            const links = panelRefs.current[key]?.querySelectorAll<HTMLAnchorElement>('a[href]')
+            if (!links?.length) return
+            links[which === 'first' ? 0 : links.length - 1].focus()
+        })
+    }
+
+    const onTriggerKeyDown = (key: string) => (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault()
+            clearTimer()
+            openedBy.current = 'click'
+            setOpenPanel(key)
+            focusInPanel(key, e.key === 'ArrowDown' ? 'first' : 'last')
+        }
+    }
+
+    const onPanelKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+        const links = Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('a[href]'))
+        if (!links.length) return
+        const i = links.indexOf(document.activeElement as HTMLAnchorElement)
+        let next = -1
+        if (e.key === 'ArrowDown') next = (i + 1) % links.length
+        else if (e.key === 'ArrowUp') next = (i - 1 + links.length) % links.length
+        else if (e.key === 'Home') next = 0
+        else if (e.key === 'End') next = links.length - 1
+        if (next >= 0) {
+            e.preventDefault()
+            links[next].focus()
+        }
+    }
+
+    // Fokus berpindah ke item top-level lain -> tutup panel yang terbuka
+    const onHeaderFocus = (e: ReactFocusEvent<HTMLElement>) => {
+        if (!openPanel) return
+        const group = (e.target as HTMLElement).closest<HTMLElement>('[data-nav-group]')
+        if (group?.dataset.navGroup !== openPanel) setOpenPanel(null)
+    }
+
+    const closeDrawer = () => {
+        setDrawerOpen(false)
+        hamburgerRef.current?.focus()
+    }
+
+    const onDrawerKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Escape') {
+            e.preventDefault()
+            closeDrawer()
+            return
+        }
+        if (e.key !== 'Tab' || !drawerRef.current) return
+        const nodes = Array.from(drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+            .filter((el) => !el.closest('[inert]'))
+        if (!nodes.length) return
+        const first = nodes[0]
+        const last = nodes[nodes.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault()
+            last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault()
+            first.focus()
+        }
+    }
 
     const handleLanguageChange = (lang: string) => {
-        localStorage.setItem('locale', lang);
-        window.location.reload();
-    };
+        if (lang === locale) return
+        localStorage.setItem('locale', lang)
+        window.location.reload()
+    }
 
-    useEffect(() => {
-        if (isMobileMenuOpen) {
-            // Kunci total scroll body
-            document.body.style.overflow = 'hidden';
-            document.body.style.height = '100vh';
-        } else {
-            document.body.style.overflow = 'unset';
-            document.body.style.height = 'auto';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-            document.body.style.height = 'auto';
-        };
-    }, [isMobileMenuOpen]);
+    const solid = isScrolled || openPanel !== null
+    const hidden = isHidden && !openPanel && !drawerOpen
 
-    useEffect(() => {
-        const saved = localStorage.getItem('locale') || 'id';
-        setActiveLocale(saved);
+    const itemClass = (active: boolean) =>
+        [
+            'relative inline-flex h-full items-center gap-1.5 px-3 text-sm font-semibold transition-colors',
+            'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:bg-red-600 after:transition-transform',
+            'hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-red-600',
+            active ? 'after:scale-x-100' : 'after:scale-x-0',
+            solid
+                ? active ? 'text-red-600' : 'text-slate-800 hover:text-red-600'
+                : 'text-white',
+        ].join(' ')
 
-        const handleScroll = () => {
-            const currentY = window.scrollY
-            setIsScrolled(currentY > 50)
-            setIsHidden(currentY > lastScrollY.current && currentY > 100)
-            lastScrollY.current = currentY
-        }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
+    const renderLangSwitch = (dark: boolean) => (
+        <div role="group" aria-label={t('language')} className="flex items-center gap-1">
+            {(['id', 'en'] as const).map((lang) => {
+                const current = locale === lang
+                return (
+                    <button
+                        key={lang}
+                        type="button"
+                        onClick={() => handleLanguageChange(lang)}
+                        aria-pressed={current}
+                        className={`min-w-9 rounded px-2 py-1 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-red-600 ${current
+                            ? 'bg-red-600 text-white'
+                            : dark ? 'text-white/70 hover:text-white' : 'text-slate-600 hover:text-red-600'
+                            }`}
+                    >
+                        {lang}
+                    </button>
+                )
+            })}
+        </div>
+    )
 
     return (
-        <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${isScrolled ? 'bg-black/80 backdrop-blur-md py-4' : 'bg-transparent py-8'} ${isHidden ? '-translate-y-full' : 'translate-y-0'}`}>
-            <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-
-                {/* LOGO SECTION */}
-                <div className="flex-shrink-0">
-                    <Link href="/" className="group flex items-center">
-                        <span className="text-xl md:text-2xl font-black text-white uppercase transition-all duration-300 group-hover:text-red-600">
-                            WIFACORP<span className="text-red-600 group-hover:text-white">.</span>
-                        </span>
-                    </Link>
-                </div>
-
-                {/* DESKTOP MENU */}
-                <div className="hidden md:flex items-center gap-8">
-
-                    {/* DROPDOWN: ABOUT */}
-                    <div
-                        className="relative group"
-                        onMouseEnter={() => setOpenDropdown('about')}
-                        onMouseLeave={() => setOpenDropdown(null)}
-                    >
-                        <button className="text-[10px] font-bold capitalize tracking-[0.2em] text-white/70 hover:text-red-600 flex items-center gap-1 transition-all py-4">
-                            {t('about')} <ChevronDown size={12} className={`transition-transform duration-300 ${openDropdown === 'about' ? 'rotate-180' : ''}`} />
-                        </button>
-
-                        <div className={`absolute top-[90%] left-0 pt-2 w-56 transition-all duration-300 origin-top ${openDropdown === 'about' ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}>
-                            <div className="bg-white/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border border-white/20">
-                                {menuStructure.about.map((item) => (
-                                    <Link key={item.name} href={item.href} className="block px-4 py-3 text-[9px] font-black capitalize tracking-widest text-slate-800 hover:text-red-600 hover:bg-slate-50 rounded-xl transition-all">
-                                        {item.name}
-                                    </Link>
-                                ))}
-                            </div>
+        <>
+            <header
+                ref={headerRef}
+                onFocus={onHeaderFocus}
+                className={`fixed inset-x-0 top-0 z-[100] transition-[translate,background-color,box-shadow] duration-300 motion-reduce:transition-none ${hidden ? '-translate-y-full' : ''}`}
+            >
+                {/* TOP BAR (desktop) */}
+                <div
+                    inert={isScrolled}
+                    className={`hidden overflow-hidden bg-[#0a1128] text-white/80 transition-[max-height] duration-300 motion-reduce:transition-none lg:block ${isScrolled ? 'max-h-0' : 'max-h-10'}`}
+                >
+                    <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-8 text-xs">
+                        <div className="flex items-center gap-6">
+                            <a href={telHref(phone)} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                                <Phone size={14} aria-hidden="true" />
+                                <span className="sr-only">{t('phone')}: </span>
+                                {phone}
+                            </a>
+                            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                                <Mail size={14} aria-hidden="true" />
+                                <span className="sr-only">{t('email')}: </span>
+                                {email}
+                            </a>
                         </div>
+                        {renderLangSwitch(true)}
                     </div>
-
-                    {/* DROPDOWN: BUSINESS */}
-                    <div
-                        className="relative group"
-                        onMouseEnter={() => setOpenDropdown('business')}
-                        onMouseLeave={() => setOpenDropdown(null)}
-                    >
-                        <button className="text-[10px] font-bold capitalize tracking-[0.2em] text-white/70 hover:text-red-600 flex items-center gap-1 transition-all py-4">
-                            {t('business')} <ChevronDown size={12} className={`transition-transform duration-300 ${openDropdown === 'business' ? 'rotate-180' : ''}`} />
-                        </button>
-
-                        <div className={`absolute top-[90%] left-0 pt-2 w-64 transition-all duration-300 origin-top ${openDropdown === 'business' ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}>
-                            <div className="bg-white/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border border-white/20">
-                                {menuStructure.business.map((item) => (
-                                    <Link key={item.name} href={item.href} className="block px-4 py-3 text-[9px] font-black capitalize tracking-widest text-slate-800 hover:text-red-600 hover:bg-slate-50 rounded-xl transition-all">
-                                        {item.name}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* REGULAR LINKS */}
-                    <Link href="/partners" className="text-[10px] font-bold capitalize tracking-[0.2em] text-white/70 hover:text-red-600 transition-all">
-                        {t('partners')}
-                    </Link>
-                    <Link href="/work" className="text-[10px] font-bold capitalize tracking-[0.2em] text-white/70 hover:text-red-600 transition-all">
-                        {t('careers')}
-                    </Link>
                 </div>
 
-                {/* RIGHT SECTION (Lang & Inquiry Action) */}
-                <div className="flex items-center gap-6">
-                    {/* Language Switcher */}
-                    <div className="hidden md:flex gap-2 items-center text-[10px] font-bold tracking-widest border-r border-white/20 pr-6 mr-2">
-                        <button onClick={() => handleLanguageChange('id')} className={`${activeLocale === 'id' ? 'text-red-600' : 'text-white/50'} hover:text-white transition-colors`}>ID</button>
-                        <span className="text-white/20">|</span>
-                        <button onClick={() => handleLanguageChange('en')} className={`${activeLocale === 'en' ? 'text-red-600' : 'text-white/50'} hover:text-white transition-colors`}>EN</button>
-                    </div>
-
-                    {/* Tombol Contact yang sekarang jadi Inquiry Button */}
-                    <Link
-                        href="/#contact"
-                        scroll={true}
-                        className="px-6 py-2 border border-white/20 text-[10px] font-bold tracking-widest capitalize hover:bg-red-600 hover:border-red-600 transition-all text-white"
-                    >
-                        {t('contact')}
-                    </Link>
-
-                    {/* Hamburger Button (Mobile) */}
-                    <button onClick={() => setIsMobileMenuOpen(true)} className="md:hidden flex flex-col gap-1.5 p-2 relative z-[120]">
-                        <div className="w-6 h-[2px] bg-white"></div>
-                        <div className="w-4 h-[2px] bg-white ml-auto"></div>
-                        <div className="w-6 h-[2px] bg-white"></div>
-                    </button>
-                </div>
-            </div>
-
-            {/* MOBILE SIDE DRAWER */}
-            <AnimatePresence>
-                {isMobileMenuOpen && (
-                    <>
-                        {/* Backdrop */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[110] md:hidden"
-                        />
-
-                        {/* Drawer Content */}
-                        <motion.div
-                            initial={{ x: '100%' }}
-                            animate={{ x: 0 }}
-                            exit={{ x: '100%' }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                            className="fixed inset-y-0 right-0 w-[85%] bg-[#1a1a1a] z-[120] flex flex-col md:hidden shadow-2xl h-[100dvh] touch-none"
+                {/* MAIN BAR */}
+                <div
+                    className={`border-b transition-colors duration-300 motion-reduce:transition-none ${solid ? 'border-slate-200 bg-white shadow-sm' : 'border-white/15 bg-transparent'}`}
+                >
+                    <div className={`mx-auto flex max-w-7xl items-stretch justify-between px-5 transition-[height] duration-300 motion-reduce:transition-none md:px-8 ${isScrolled ? 'h-16' : 'h-20'}`}>
+                        {/* LOGO */}
+                        <Link
+                            href="/"
+                            data-nav-group="logo"
+                            className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
                         >
-                            {/* 1. FIXED HEADER (Gak bakal ikut ke-scroll) */}
-                            <div className="p-8 flex justify-between items-start shrink-0">
-                                <div className="space-y-1">
-                                    <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center font-black text-white text-[10px] leading-none">WIFACORP.</div>
-                                    <p className="text-[10px] font-black tracking-[0.3em] text-white/40 uppercase">Menu</p>
-                                </div>
-                                <button
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="p-3 border border-white/10 rounded-full text-white hover:bg-white/5 transition-colors"
-                                >
-                                    <X size={24} />
-                                </button>
-                            </div>
+                            <Image src="/logo_wifa.png" alt="" width={44} height={44} priority className="h-10 w-10 md:h-11 md:w-11" />
+                            <span className={`text-lg font-black tracking-tight transition-colors md:text-xl ${solid ? 'text-slate-900' : 'text-white'}`}>
+                                WIFACORP
+                            </span>
+                        </Link>
 
-                            {/* 2. SCROLLABLE AREA  */}
-                            <div className="flex-1 overflow-y-auto px-8 pb-20 touch-pan-y custom-scrollbar bg-[#1a1a1a]">
-                                <div className="flex flex-col min-h-full">
-
-                                    {/* Nav Links Group */}
-                                    <div className="flex-1 space-y-8 py-4">
-                                        {/* Home */}
-                                        <Link
-                                            href="/"
-                                            onClick={() => setIsMobileMenuOpen(false)}
-                                            className="block text-2xl font-bold text-white/50 hover:text-white transition-colors"
+                        {/* DESKTOP MENU */}
+                        <nav aria-label={t('mainNav')} className="hidden lg:flex">
+                            <ul className="flex items-stretch">
+                                {groups.map((g) => {
+                                    const active = isActive(g.href)
+                                    if (!g.links) {
+                                        return (
+                                            <li key={g.key} data-nav-group={g.key} className="flex">
+                                                <Link
+                                                    href={g.href}
+                                                    aria-current={active ? 'page' : undefined}
+                                                    className={itemClass(active)}
+                                                >
+                                                    {g.label}
+                                                </Link>
+                                            </li>
+                                        )
+                                    }
+                                    const open = openPanel === g.key
+                                    return (
+                                        <li
+                                            key={g.key}
+                                            data-nav-group={g.key}
+                                            className="flex"
+                                            onMouseEnter={() => scheduleOpen(g.key)}
+                                            onMouseLeave={scheduleClose}
                                         >
-                                            {t('home')}
-                                        </Link>
-
-                                        {/* About Dropdown */}
-                                        <div className="space-y-4">
                                             <button
-                                                onClick={() => setOpenMobileSub(openMobileSub === 'about' ? null : 'about')}
-                                                className={`flex items-center justify-between w-full text-2xl font-bold transition-colors ${openMobileSub === 'about' ? 'text-red-600' : 'text-white'}`}
+                                                ref={(el) => { triggerRefs.current[g.key] = el }}
+                                                type="button"
+                                                aria-expanded={open}
+                                                aria-controls={panelId(g.key)}
+                                                onClick={() => onTriggerClick(g.key)}
+                                                onKeyDown={onTriggerKeyDown(g.key)}
+                                                className={itemClass(active || open)}
                                             >
-                                                {t('about')}
-                                                <ChevronDown size={20} className={`transition-transform duration-300 ${openMobileSub === 'about' ? 'rotate-180' : ''}`} />
+                                                {g.label}
+                                                <ChevronDown
+                                                    size={16}
+                                                    aria-hidden="true"
+                                                    className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                                                />
                                             </button>
-                                            <AnimatePresence>
-                                                {openMobileSub === 'about' && (
-                                                    <motion.div
-                                                        initial={{ height: 0, opacity: 0 }}
-                                                        animate={{ height: 'auto', opacity: 1 }}
-                                                        exit={{ height: 0, opacity: 0 }}
-                                                        className="overflow-hidden pl-4 space-y-5 border-l-2 border-red-600/30"
-                                                    >
-                                                        {menuStructure.about.map(s => (
-                                                            <Link key={s.name} href={s.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-lg font-medium text-white/40 hover:text-white capitalize transition-colors">{s.name}</Link>
-                                                        ))}
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        </div>
 
-                                        {/* Business Dropdown */}
-                                        <div className="space-y-4">
+                                            {/* MEGA PANEL */}
+                                            <div
+                                                id={panelId(g.key)}
+                                                ref={(el) => { panelRefs.current[g.key] = el }}
+                                                onKeyDown={onPanelKeyDown}
+                                                className={`absolute inset-x-0 top-full border-b border-slate-200 bg-white shadow-lg transition-[opacity,visibility,translate] duration-200 motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-1 opacity-0'}`}
+                                            >
+                                                <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
+                                                    <div className="col-span-8">
+                                                        <p className="px-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                                                            {g.label}
+                                                        </p>
+                                                        <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-1">
+                                                            {g.links.map((l) => (
+                                                                <li key={l.href}>
+                                                                    <Link
+                                                                        href={l.href}
+                                                                        onClick={() => setOpenPanel(null)}
+                                                                        className="group flex min-h-11 flex-col justify-center rounded-md px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-red-600"
+                                                                    >
+                                                                        <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-slate-900 transition-colors group-hover:text-red-600">
+                                                                            {l.label}
+                                                                            <ArrowRight size={14} aria-hidden="true" className="opacity-0 transition-opacity group-hover:opacity-100" />
+                                                                        </span>
+                                                                        {l.desc && (
+                                                                            <span className="mt-1 text-sm leading-snug text-slate-500">{l.desc}</span>
+                                                                        )}
+                                                                    </Link>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+
+                                                    {g.highlight && (
+                                                        <div className="col-span-4 flex flex-col rounded-lg bg-[#0a1128] p-8 text-white">
+                                                            <p className="text-lg font-bold">{g.highlight.title}</p>
+                                                            <p className="mt-2 text-sm leading-relaxed text-white/75">{g.highlight.desc}</p>
+                                                            <Link
+                                                                href={g.href}
+                                                                onClick={() => setOpenPanel(null)}
+                                                                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-md bg-red-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                                            >
+                                                                {g.highlight.cta}
+                                                                <ArrowRight size={16} aria-hidden="true" />
+                                                            </Link>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </li>
+                                    )
+                                })}
+                            </ul>
+                        </nav>
+
+                        {/* RIGHT: CTA + HAMBURGER */}
+                        <div className="flex items-center gap-3" data-nav-group="actions">
+                            <Link
+                                href="/#contact"
+                                className={`hidden min-h-11 items-center rounded-md border px-5 text-sm font-semibold transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:inline-flex ${solid ? 'border-slate-300 text-slate-900' : 'border-white/40 text-white'}`}
+                            >
+                                {t('contact')}
+                            </Link>
+
+                            <button
+                                ref={hamburgerRef}
+                                type="button"
+                                onClick={() => setDrawerOpen(true)}
+                                aria-label={t('openMenu')}
+                                aria-expanded={drawerOpen}
+                                aria-controls={DRAWER_ID}
+                                className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-red-600 lg:hidden"
+                            >
+                                {[0, 1, 2].map((i) => (
+                                    <span key={i} aria-hidden="true" className={`block h-0.5 w-6 ${solid ? 'bg-slate-900' : 'bg-white'}`} />
+                                ))}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            {/* MOBILE / TABLET DRAWER */}
+            <AnimatePresence>
+                {drawerOpen && (
+                    <motion.div
+                        key="drawer"
+                        id={DRAWER_ID}
+                        ref={drawerRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={t('menu')}
+                        onKeyDown={onDrawerKeyDown}
+                        initial={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+                        animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
+                        exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+                        transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
+                        className="fixed inset-0 z-[120] flex h-[100dvh] flex-col bg-[#0a1128] text-white lg:hidden"
+                    >
+                        <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-5 md:px-8">
+                            <Link href="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-red-600">
+                                <Image src="/logo_wifa.png" alt="" width={40} height={40} className="h-10 w-10" />
+                                <span className="text-lg font-black tracking-tight">WIFACORP</span>
+                            </Link>
+                            <button
+                                ref={closeBtnRef}
+                                type="button"
+                                onClick={closeDrawer}
+                                aria-label={t('closeMenu')}
+                                className="flex h-11 w-11 items-center justify-center rounded-md border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-red-600"
+                            >
+                                <X size={22} aria-hidden="true" />
+                            </button>
+                        </div>
+
+                        <nav aria-label={t('mainNav')} className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 md:px-8">
+                            <ul className="divide-y divide-white/10">
+                                <li>
+                                    <Link
+                                        href="/"
+                                        onClick={() => setDrawerOpen(false)}
+                                        aria-current={pathname === '/' ? 'page' : undefined}
+                                        className={`flex min-h-14 items-center text-lg font-semibold transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600 ${pathname === '/' ? 'text-red-500' : ''}`}
+                                    >
+                                        {t('home')}
+                                    </Link>
+                                </li>
+                                {groups.map((g) => {
+                                    const active = isActive(g.href)
+                                    if (!g.links) {
+                                        return (
+                                            <li key={g.key}>
+                                                <Link
+                                                    href={g.href}
+                                                    onClick={() => setDrawerOpen(false)}
+                                                    aria-current={active ? 'page' : undefined}
+                                                    className={`flex min-h-14 items-center text-lg font-semibold transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600 ${active ? 'text-red-500' : ''}`}
+                                                >
+                                                    {g.label}
+                                                </Link>
+                                            </li>
+                                        )
+                                    }
+                                    const open = openMobileSub === g.key
+                                    const subId = `mobile-sub-${g.key}`
+                                    return (
+                                        <li key={g.key}>
                                             <button
-                                                onClick={() => setOpenMobileSub(openMobileSub === 'business' ? null : 'business')}
-                                                className={`flex items-center justify-between w-full text-2xl font-bold transition-colors ${openMobileSub === 'business' ? 'text-red-600' : 'text-white'}`}
+                                                type="button"
+                                                onClick={() => setOpenMobileSub(open ? null : g.key)}
+                                                aria-expanded={open}
+                                                aria-controls={subId}
+                                                className={`flex min-h-14 w-full items-center justify-between text-left text-lg font-semibold transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600 ${active || open ? 'text-red-500' : ''}`}
                                             >
-                                                {t('business')}
-                                                <ChevronDown size={20} className={`transition-transform duration-300 ${openMobileSub === 'business' ? 'rotate-180' : ''}`} />
+                                                {g.label}
+                                                <ChevronDown size={20} aria-hidden="true" className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                                             </button>
-                                            <AnimatePresence>
-                                                {openMobileSub === 'business' && (
-                                                    <motion.div
-                                                        initial={{ height: 0, opacity: 0 }}
-                                                        animate={{ height: 'auto', opacity: 1 }}
-                                                        exit={{ height: 0, opacity: 0 }}
-                                                        className="overflow-hidden pl-4 space-y-5 border-l-2 border-red-600/30"
-                                                    >
-                                                        {menuStructure.business.map(s => (
-                                                            <Link key={s.name} href={s.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-lg font-medium text-white/40 hover:text-white capitalize transition-colors">{s.name}</Link>
-                                                        ))}
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        </div>
+                                            <div
+                                                id={subId}
+                                                inert={!open}
+                                                className={`grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                                            >
+                                                <ul className="overflow-hidden border-l-2 border-red-600/40 pl-4">
+                                                    {g.links.map((l) => (
+                                                        <li key={l.href}>
+                                                            <Link
+                                                                href={l.href}
+                                                                onClick={() => setDrawerOpen(false)}
+                                                                className="flex min-h-11 items-center text-base text-white/75 transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600"
+                                                            >
+                                                                {l.label}
+                                                            </Link>
+                                                        </li>
+                                                    ))}
+                                                    {g.highlight && (
+                                                        <li className="pb-3">
+                                                            <Link
+                                                                href={g.href}
+                                                                onClick={() => setDrawerOpen(false)}
+                                                                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-red-600"
+                                                            >
+                                                                {g.highlight.cta}
+                                                                <ArrowRight size={16} aria-hidden="true" />
+                                                            </Link>
+                                                        </li>
+                                                    )}
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    )
+                                })}
+                            </ul>
 
-                                        {/* Partners & Careers */}
-                                        <Link
-                                            href="/partners"
-                                            onClick={() => setIsMobileMenuOpen(false)}
-                                            className="block text-2xl font-bold text-white hover:text-red-600 transition-colors"
-                                        >
-                                            {t('partners')}
-                                        </Link>
-                                        <Link
-                                            href="/work"
-                                            onClick={() => setIsMobileMenuOpen(false)}
-                                            className="block text-2xl font-bold text-white hover:text-red-600 transition-colors"
-                                        >
-                                            {t('careers')}
-                                        </Link>
-                                    </div>
+                            <Link
+                                href="/#contact"
+                                onClick={() => setDrawerOpen(false)}
+                                className="mt-6 flex min-h-12 items-center justify-center rounded-md bg-red-600 px-5 text-base font-semibold transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            >
+                                {t('contact')}
+                            </Link>
+                        </nav>
 
-                                    {/* 3. FOOTER AREA  */}
-                                    <div className="mt-12 pt-8 border-t border-white/10 space-y-8">
-                                        <div className="space-y-2">
-                                            <p className="text-[10px] font-black tracking-[0.3em] text-white uppercase opacity-50">Get In Touch</p>
-                                            <div className="h-1 bg-red-600 w-12"></div>
-                                        </div>
-
-                                        <div className="space-y-6">
-                                            <a href="mailto:nusantara@wifacorp.com" className="group flex items-center gap-4">
-                                                <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white shrink-0 group-active:scale-95 transition-transform">
-                                                    <Mail size={20} fill="currentColor" />
-                                                </div>
-                                                <div className="flex flex-col">
-                                                    <span className="text-[10px] text-white/40 uppercase font-bold tracking-wider">Email Us</span>
-                                                    <span className="text-white text-sm font-bold tracking-tight">nusantara@wifacorp.com</span>
-                                                </div>
-                                            </a>
-
-                                            <a href="tel:+62217975311" className="group flex items-center gap-4">
-                                                <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white shrink-0 group-active:scale-95 transition-transform">
-                                                    <Phone size={20} fill="currentColor" />
-                                                </div>
-                                                <div className="flex flex-col">
-                                                    <span className="text-[10px] text-white/40 uppercase font-bold tracking-wider">Call Center</span>
-                                                    <span className="text-white text-sm font-bold tracking-tight">+62 21 797 5311</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
+                        <div className="shrink-0 space-y-4 border-t border-white/10 px-5 py-5 md:px-8">
+                            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/50">{t('getInTouch')}</p>
+                            <div className="flex flex-col gap-1 text-sm">
+                                <a href={telHref(phone)} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                                    <Phone size={18} aria-hidden="true" />
+                                    <span className="sr-only">{t('phone')}: </span>
+                                    {phone}
+                                </a>
+                                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-red-600">
+                                    <Mail size={18} aria-hidden="true" />
+                                    <span className="sr-only">{t('email')}: </span>
+                                    {email}
+                                </a>
                             </div>
-                        </motion.div>
-                    </>
+                            <div className="[&_button]:min-h-11 [&_button]:min-w-11">
+                                {renderLangSwitch(true)}
+                            </div>
+                        </div>
+                    </motion.div>
                 )}
             </AnimatePresence>
-        </nav>
+        </>
     )
 }

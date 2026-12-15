@@ -15,7 +15,27 @@
     "construction": "Construction",
     "agribusiness": "Agribusiness",
     "trading": "Material Supplier",
-    "healthcare": "Healthcare"
+    "healthcare": "Healthcare",
+    "mainNav": "Main navigation",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Select language",
+    "getInTouch": "Get in Touch",
+    "phone": "Phone",
+    "email": "Email",
+    "panel": {
+      "about": {
+        "title": "About WIFACORP",
+        "desc": "Our journey, vision and mission, values, team, and the legal standing of the WIFACORP group.",
+        "cta": "View Profile"
+      },
+      "business": {
+        "title": "WIFACORP Business",
+        "desc": "Four business lines: construction, agribusiness, material supply, and healthcare.",
+        "cta": "View All Businesses"
+      }
+    }
   },
   "Hero": {
     "title": "PT WIFACORP Media Nusantara",
@@ -150,7 +170,8 @@
     "messageLabel": "Your Message",
     "submit": "Send Message",
     "address": "Jl. Fatmawati, No. 60A, Pangkalpinang City, Bangka Belitung Islands Province",
-    "email": "nusantara@wifacorp.com"
+    "email": "nusantara@wifacorp.com",
+    "phone": "+62 21 797 5311"
   },
   "Footer": {
     "rights": "All Rights Reserved",

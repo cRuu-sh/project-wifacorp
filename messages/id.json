@@ -15,7 +15,27 @@
     "construction": "Konstruksi",
     "agribusiness": "Agrobisnis",
     "trading": "Material Supplier",
-    "healthcare": "Kesehatan"
+    "healthcare": "Kesehatan",
+    "mainNav": "Navigasi utama",
+    "menu": "Menu",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "language": "Pilih bahasa",
+    "getInTouch": "Hubungi Kami",
+    "phone": "Telepon",
+    "email": "Email",
+    "panel": {
+      "about": {
+        "title": "Tentang WIFACORP",
+        "desc": "Kenali perjalanan, visi dan misi, nilai, tim, serta legalitas grup usaha WIFACORP.",
+        "cta": "Lihat Profil"
+      },
+      "business": {
+        "title": "Bisnis WIFACORP",
+        "desc": "Empat lini usaha: konstruksi, agrobisnis, material supplier, dan kesehatan.",
+        "cta": "Lihat Semua Bisnis"
+      }
+    }
   },
   "Hero": {
     "title": "PT WIFACORP Media Nusantara",
@@ -150,7 +170,8 @@
     "messageLabel": "Pesan Anda",
     "submit": "Kirim Pesan",
     "address": "Jl. Fatmawati, No. 60A, Kota Pangkalpinang, Prov. Kep. Bangka Belitung",
-    "email": "nusantara@wifacorp.com"
+    "email": "nusantara@wifacorp.com",
+    "phone": "+62 21 797 5311"
   },
   "Footer": {
     "rights": "Hak Cipta Terpelihara",
