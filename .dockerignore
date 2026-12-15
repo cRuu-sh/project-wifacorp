@@ -1,0 +1,36 @@
+# Jangan masukkan file lokal, sensitif, atau hasil build ke build context.
+
+# Env (nilai asli hanya di Coolify)
+.env*
+!.env.example
+
+# Git dan editor
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+.DS_Store
+
+# Dependency dan hasil build (dibuat ulang di dalam image)
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Dokumen internal dan file scratch
+CONTEXT.md
+docs
+README.md
+*.log
+npm-debug.log*
+tmp
+scratch
+.claude
+
+# File Docker sendiri
+Dockerfile
+.dockerignore
