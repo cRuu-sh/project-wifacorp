@@ -5,7 +5,9 @@ import type { KeyboardEvent as ReactKeyboardEvent, FocusEvent as ReactFocusEvent
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
+import { useLocaleSwitch } from '@/components/providers'
+import type { Locale } from '@/lib/seo'
 import { ArrowRight, ChevronDown, Mail, Phone, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { partnerCategories } from '@/data/partners'
@@ -31,7 +33,7 @@ export default function Navbar() {
     const tBusiness = useTranslations('Business')
     const tContact = useTranslations('Contact')
     const tPartners = useTranslations('Partners')
-    const locale = useLocale()
+    const { locale, setLocale } = useLocaleSwitch()
     const pathname = usePathname()
     const reduceMotion = useReducedMotion()
 
@@ -256,10 +258,9 @@ export default function Navbar() {
         }
     }
 
-    const handleLanguageChange = (lang: string) => {
+    const handleLanguageChange = (lang: Locale) => {
         if (lang === locale) return
-        localStorage.setItem('locale', lang)
-        window.location.reload()
+        setLocale(lang)
     }
 
     const solid = isScrolled || openPanel !== null
