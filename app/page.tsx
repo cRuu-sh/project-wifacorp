@@ -45,9 +45,10 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       {/* Navbar */}
       <Navbar />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
       <PageHero
         variant="home"
@@ -157,7 +158,7 @@ export default function Home() {
                 <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-white/15 transition-colors duration-300 group-hover:border-brand-500 mb-6">
                   <Image
                     src={item.img}
-                    alt={item.title}
+                    alt=""
                     fill
                     sizes="128px"
                     className="object-cover"
@@ -226,7 +227,9 @@ export default function Home() {
 
       <ContactSection />
 
+      </main>
+
       <Footer />
-    </main >
+    </div>
   )
 }

@@ -9,6 +9,10 @@ export type Partner = {
   placeholder?: true
   /** Tampil di section Mitra (home, about, business, work). */
   featured?: true
+  /** Disembunyikan dari tampilan (entri tetap ada di data). */
+  hidden?: true
+  /** id entri lain dengan file logo identik. */
+  duplicateOf?: number
 }
 
 export type PartnerCategoryKey = 'materialSuppliers' | 'healthcare' | 'trading' | 'agribusiness'
@@ -39,24 +43,40 @@ const healthcare: Partner[] = [
   partner(23, 'PT. Interbat', { featured: true }),
 ]
 
-const trading: Partner[] = range(24, 49).map(placeholder)
+// Logo identik byte-per-byte dengan logo Material Suppliers: disembunyikan sampai klien mengirim logo yang benar (OQ-51).
+const TRADING_DUPLICATES: Record<number, number> = {
+  24: 1, 30: 2, 32: 10, 33: 12, 34: 4, 35: 9, 36: 5, 37: 6, 38: 7, 41: 15, 48: 8, 49: 13,
+}
+
+const trading: Partner[] = range(24, 49).map((id) =>
+  TRADING_DUPLICATES[id] ? { ...placeholder(id), hidden: true, duplicateOf: TRADING_DUPLICATES[id] } : placeholder(id),
+)
 
 const agribusiness: Partner[] = [
   partner(50, 'PT. Pupuk Indonesia (Persero)', { featured: true }),
   partner(51, 'PT. Saprotan Utama', { featured: true }),
 ]
 
+const visible = (list: Partner[]) => list.filter((p) => !p.hidden)
+
+/** Kategori untuk tampilan: hanya entri yang tidak disembunyikan. */
 export const partnerCategories: PartnerCategory[] = [
-  { key: 'materialSuppliers', anchor: 'material-suppliers', partners: materialSuppliers },
-  { key: 'healthcare', anchor: 'healthcare', partners: healthcare },
-  { key: 'trading', anchor: 'general-trading', partners: trading },
-  { key: 'agribusiness', anchor: 'agribusiness', partners: agribusiness },
+  { key: 'materialSuppliers', anchor: 'material-suppliers', partners: visible(materialSuppliers) },
+  { key: 'healthcare', anchor: 'healthcare', partners: visible(healthcare) },
+  { key: 'trading', anchor: 'general-trading', partners: visible(trading) },
+  { key: 'agribusiness', anchor: 'agribusiness', partners: visible(agribusiness) },
 ]
+
+/** Semua entri data, termasuk yang disembunyikan. */
+export const allPartnerEntries: Partner[] = [...materialSuppliers, ...healthcare, ...trading, ...agribusiness]
 
 const allPartners = partnerCategories.flatMap((c) => c.partners)
 
 /** Logo yang tampil di section Mitra: hanya entri dengan flag `featured`. */
 export const featuredPartners: Partner[] = allPartners.filter((p) => p.featured)
 
-/** Entri placeholder (untuk laporan dan pengecekan). */
+/** Entri placeholder yang tampil (untuk laporan dan pengecekan). */
 export const placeholderPartners: Partner[] = allPartners.filter((p) => p.placeholder)
+
+/** Entri yang disembunyikan (duplikat logo). */
+export const hiddenPartners: Partner[] = allPartnerEntries.filter((p) => p.hidden)

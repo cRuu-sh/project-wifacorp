@@ -78,8 +78,7 @@ function SectionHeading({ title, subtitle }: { title: ReactNode; subtitle?: stri
     )
 }
 
-function AboutContent() {
-    const searchParams = useSearchParams()
+function AboutContent({ tabParam }: { tabParam: string | null }) {
     const [activeTab, setActiveTab] = useState<TabId>('our-story')
     const tAbout = useTranslations('About')
     const tNav = useTranslations('Navbar')
@@ -93,17 +92,18 @@ function AboutContent() {
     ]
 
     useEffect(() => {
-        const tab = searchParams.get('tab')
+        const tab = tabParam
         if (isTabId(tab)) {
             setActiveTab(tab)
         }
-    }, [searchParams])
+    }, [tabParam])
 
     const panelClass = 'animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-12 md:space-y-16'
 
     return (
-        <main className="min-h-screen bg-white">
+        <div className="min-h-screen bg-white">
             <Navbar />
+            <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
             {/* HERO + BOX KONTEN (OVERLAP) */}
             <div className="relative w-full">
@@ -338,15 +338,25 @@ function AboutContent() {
 
             <ContactSection />
 
+            </main>
+
             <Footer />
-        </main>
+        </div>
     )
 }
 
+/** Membaca ?tab= dari URL. Butuh Suspense karena useSearchParams. */
+function AboutContentFromParams() {
+    const searchParams = useSearchParams()
+    return <AboutContent tabParam={searchParams.get('tab')} />
+}
+
+// Fallback merender konten yang sama dengan tab default, sehingga HTML statis tetap berisi
+// konten halaman (SEO dan tanpa JS). Setelah hidrasi, tab mengikuti parameter URL.
 export default function AboutPage() {
     return (
-        <Suspense fallback={null}>
-            <AboutContent />
+        <Suspense fallback={<AboutContent tabParam={null} />}>
+            <AboutContentFromParams />
         </Suspense>
     )
 }

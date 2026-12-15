@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { NextIntlClientProvider } from 'next-intl'
+import { NextIntlClientProvider, useTranslations } from 'next-intl'
 import idMessages from '@/messages/id.json'
 import enMessages from '@/messages/en.json'
 import { DEFAULT_LOCALE, documentTitle, isLocale, pageKeyFromPath, pageMeta, type Locale } from '@/lib/seo'
@@ -33,6 +33,18 @@ function useDocumentLocale(locale: Locale) {
     }, [locale, pathname])
 }
 
+function SkipLink() {
+    const t = useTranslations('Navbar')
+    return (
+        <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-control focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-raised"
+        >
+            {t('skipToContent')}
+        </a>
+    )
+}
+
 export default function Providers({ children }: { children: React.ReactNode }) {
     const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE)
 
@@ -53,6 +65,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     return (
         <LocaleContext.Provider value={value}>
             <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]} timeZone="Asia/Jakarta">
+                <SkipLink />
                 {children}
             </NextIntlClientProvider>
         </LocaleContext.Provider>

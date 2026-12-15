@@ -25,8 +25,9 @@ export default function WorkPage() {
     const tNav = useTranslations('Navbar');
 
     return (
-        <main className="bg-white min-h-screen text-ink">
+        <div className="bg-white min-h-screen text-ink">
             <Navbar />
+            <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
             <PageHero
                 title={t('heroTitle')}
@@ -101,7 +102,9 @@ export default function WorkPage() {
 
             <ContactSection />
 
+            </main>
+
             <Footer />
-        </main>
+        </div>
     )
 }

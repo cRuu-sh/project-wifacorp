@@ -45,9 +45,9 @@ export default function Footer() {
 
                         {/* Kolom 2: Menu Navigasi */}
                         <div className="md:pl-12 lg:pl-24">
-                            <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] mb-5 text-ink">
+                            <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] mb-5 text-ink">
                                 {t('navigation')}
-                            </h3>
+                            </h2>
                             <ul className="space-y-2">
                                 {[
                                     { name: tNav('home'), href: '/#home' },
@@ -72,9 +72,9 @@ export default function Footer() {
                         {/* Kolom 3: Ikuti Kami (hanya bila ada akun dengan URL nyata) */}
                         {activeSocialLinks.length > 0 && (
                             <div>
-                                <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] mb-5 text-ink">
+                                <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] mb-5 text-ink">
                                     {t('follow')}
-                                </h3>
+                                </h2>
                                 <ul className="flex items-center justify-center sm:justify-start gap-5">
                                     {activeSocialLinks.map((s) => (
                                         <li key={s.platform}>

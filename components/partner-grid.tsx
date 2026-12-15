@@ -7,6 +7,7 @@ import type { Partner } from '@/data/partners'
 const BASE_W: Record<number, string> = {
     2: 'w-[calc(50%-0.5rem)]',
     3: 'w-[calc(33.333%-0.667rem)]',
+    4: 'w-[calc(25%-0.75rem)]',
 }
 const SM_W: Record<number, string> = {
     3: 'sm:w-[calc(33.333%-0.667rem)]',
@@ -20,18 +21,22 @@ const LG_W: Record<number, string> = {
 }
 
 /**
- * Pilih jumlah kolom: utamakan yang habis dibagi, lalu kolom terbesar
- * yang tidak menyisakan satu item yatim di baris terakhir.
+ * Pilih jumlah kolom per breakpoint agar baris terakhir tidak menyisakan satu item yatim:
+ * 1) habis dibagi (minimal 3 kolom), 2) sisa >= setengah baris, 3) sisa bukan 1, 4) kandidat pertama.
+ * Baris terakhir yang tidak penuh di-center oleh flex-wrap.
  */
 function pickColumns(count: number, candidates: number[]): number {
-    const divisible = candidates.find((n) => count % n === 0)
-    if (divisible) return divisible
-    const noOrphan = candidates.find((n) => count % n !== 1)
-    return noOrphan ?? candidates[candidates.length - 1]
+    const rem = (n: number) => count % n
+    return (
+        candidates.find((n) => n >= 3 && rem(n) === 0) ??
+        candidates.find((n) => rem(n) !== 1 && rem(n) / n >= 0.5) ??
+        candidates.find((n) => rem(n) !== 1) ??
+        candidates[0]
+    )
 }
 
 export function partnerGridColumns(count: number) {
-    const base = count % 3 === 1 ? 2 : 3
+    const base = pickColumns(count, [3, 2, 4])
     const sm = pickColumns(count, [4, 3])
     const lg = pickColumns(count, [7, 6, 5, 4].filter((n) => n <= Math.max(count, 4)))
     return { base, sm, lg }

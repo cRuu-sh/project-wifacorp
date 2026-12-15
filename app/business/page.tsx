@@ -11,9 +11,8 @@ import PartnersSection from "@/components/partners-section"
 import ContactSection from "@/components/contact-section"
 import PageHero from '@/components/page-hero'
 
-function BusinessContent() {
+function BusinessContent({ typeParam }: { typeParam: string | null }) {
     const [activeTab, setActiveTab] = useState('konstruksi')
-    const searchParams = useSearchParams()
     const tBusiness = useTranslations('Business')
     const tNav = useTranslations('Navbar')
 
@@ -25,15 +24,16 @@ function BusinessContent() {
     ]
 
     useEffect(() => {
-        const type = searchParams.get('type')
+        const type = typeParam
         if (type) {
             setActiveTab(type) // Ini bakal otomatis ganti tab sesuai parameter URL
         }
-    }, [searchParams])
+    }, [typeParam])
 
     return (
-        <main className="min-h-screen bg-white">
+        <div className="min-h-screen bg-white">
             <Navbar />
+            <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
             {/* HERO + BOX KONTEN (OVERLAP) */}
             <div className="relative w-full">
@@ -131,8 +131,7 @@ function BusinessContent() {
                                                 {tBusiness('units.agribusiness.body')}
                                             </p>
                                             <div className="bg-navy-950 p-6 md:p-8 rounded-card text-white">
-                                                <h4 className="text-brand-400 text-xs font-semibold uppercase tracking-[0.14em] mb-2">{tBusiness('units.agribusiness.coreFocusLabel')}
-                                                </h4>
+                                                <p className="text-brand-400 text-xs font-semibold uppercase tracking-[0.14em] mb-2">{tBusiness('units.agribusiness.coreFocusLabel')}</p>
                                                 <p className="text-white/80">{tBusiness('units.agribusiness.coreFocus')}</p>
                                             </div>
                                         </div>
@@ -172,14 +171,14 @@ function BusinessContent() {
                                         <p className="text-body leading-relaxed text-lg">
                                             {tBusiness('units.healthcare.body')}
                                         </p>
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                                             {[
                                                 { title: tBusiness('units.healthcare.box1Title'), desc: tBusiness('units.healthcare.box1Desc') },
                                                 { title: tBusiness('units.healthcare.box2Title'), desc: tBusiness('units.healthcare.box2Desc') },
                                                 { title: tBusiness('units.healthcare.box3Title'), desc: tBusiness('units.healthcare.box3Desc') },
                                             ].map((box, i) => (
                                                 <div key={i} className="h-full p-6 md:p-8 bg-white border border-line border-t-4 border-t-brand-600 shadow-card rounded-card text-left">
-                                                    <h4 className="font-display text-h4 font-semibold text-ink mb-2">{box.title}</h4>
+                                                    <h3 className="font-display text-h4 font-semibold text-ink mb-2">{box.title}</h3>
                                                     <p className="text-sm leading-relaxed text-body">{box.desc}</p>
                                                 </div>
                                             ))}
@@ -197,15 +196,25 @@ function BusinessContent() {
 
             <ContactSection />
 
+            </main>
+
             <Footer />
-        </main>
+        </div>
     )
 }
 
+/** Membaca ?type= dari URL. Butuh Suspense karena useSearchParams. */
+function BusinessContentFromParams() {
+    const searchParams = useSearchParams()
+    return <BusinessContent typeParam={searchParams.get('type')} />
+}
+
+// Fallback merender konten yang sama dengan tab default, sehingga HTML statis tetap berisi
+// konten halaman (SEO dan tanpa JS). Setelah hidrasi, tab mengikuti parameter URL.
 export default function BusinessPage() {
     return (
-        <Suspense fallback={null}>
-            <BusinessContent />
+        <Suspense fallback={<BusinessContent typeParam={null} />}>
+            <BusinessContentFromParams />
         </Suspense>
     )
 }

@@ -14,8 +14,9 @@ export default function PartnersPage() {
 
     return (
 
-        <main className="min-h-screen bg-white">
+        <div className="min-h-screen bg-white">
             <Navbar />
+            <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
             <PageHero
                 title={<>{tPartners('title')} <span className="text-brand-400">{tPartners('titleHighlight')}</span></>}
@@ -48,8 +49,10 @@ export default function PartnersPage() {
 
             <ContactSection />
 
+            </main>
+
             <Footer />
-        </main>
+        </div>
 
 
     )
