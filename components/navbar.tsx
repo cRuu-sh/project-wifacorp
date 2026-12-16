@@ -8,10 +8,9 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useLocaleSwitch } from '@/components/providers'
 import type { Locale } from '@/lib/seo'
-import { ArrowRight, ChevronDown, Mail, Phone, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Mail, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { partnerCategories } from '@/data/partners'
-import { telHref } from '@/lib/contact-validation'
 
 type NavLink = { label: string; href: string; desc?: string }
 type NavGroup = {
@@ -56,7 +55,6 @@ export default function Navbar() {
     const lastScrollY = useRef(0)
 
     const email = tContact('email')
-    const phone = tContact('phone')
 
     const groups: NavGroup[] = [
         {
@@ -580,12 +578,7 @@ export default function Navbar() {
 
                         <div className="shrink-0 space-y-4 border-t border-white/10 px-5 py-5 md:px-8">
                             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/50">{t('getInTouch')}</p>
-                            <div className="flex flex-col gap-1 text-sm">
-                                <a href={telHref(phone)} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
-                                    <Phone size={18} aria-hidden="true" />
-                                    <span className="sr-only">{t('phone')}: </span>
-                                    {phone}
-                                </a>
+                            <div className="flex flex-col text-sm">
                                 <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-3 text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
                                     <Mail size={18} aria-hidden="true" />
                                     <span className="sr-only">{t('email')}: </span>

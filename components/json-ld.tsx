@@ -1,9 +1,9 @@
 import idMessages from '@/messages/id.json'
-import { FOUNDED_YEAR } from '@/lib/company'
+import { FOUNDED_YEAR, POSTAL_ADDRESS } from '@/lib/company'
 import { SITE_NAME } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
-/** JSON-LD Organization. Telepon, email, dan alamat diambil dari sumber kontak yang ada (messages Contact). */
+/** JSON-LD Organization. Email dari messages Contact, alamat terstruktur dari lib/company. */
 export default function OrganizationJsonLd() {
     const url = absoluteUrl('/')
     const logo = absoluteUrl('/logo_wifa.png')
@@ -14,12 +14,10 @@ export default function OrganizationJsonLd() {
         ...(url && { url }),
         ...(logo && { logo }),
         foundingDate: String(FOUNDED_YEAR),
-        telephone: idMessages.Contact.phone,
         email: idMessages.Contact.email,
         address: {
             '@type': 'PostalAddress',
-            streetAddress: idMessages.Contact.address,
-            addressCountry: 'ID',
+            ...POSTAL_ADDRESS,
         },
     }
 

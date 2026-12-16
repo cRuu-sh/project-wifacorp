@@ -3,11 +3,10 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { AlertCircle, ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
+import { AlertCircle, ArrowRight, CheckCircle2, Mail, MapPin } from 'lucide-react'
 import { sendContact, type ContactErrorCode } from '@/lib/contact'
 import {
     CONTACT_LIMITS,
-    telHref,
     validateContact,
     type ContactField,
     type ContactFieldError,
@@ -28,7 +27,6 @@ export default function ContactSection() {
     const [errorCode, setErrorCode] = useState<ContactErrorCode | null>(null)
 
     const email = t('email')
-    const phone = t('phone')
 
     const fieldMessage = (field: ContactField, code: ContactFieldError) => {
         const limits = CONTACT_LIMITS[field] as { min?: number; max?: number }
@@ -91,7 +89,6 @@ export default function ContactSection() {
 
     const info = [
         { icon: MapPin, label: t('infoAddress'), text: t('address') },
-        { icon: Phone, label: t('infoPhone'), text: phone, href: telHref(phone) },
         { icon: Mail, label: t('infoEmail'), text: email, href: `mailto:${email}` },
     ]
 
@@ -201,7 +198,7 @@ export default function ContactSection() {
                     </div>
 
                     {/* INFO KONTAK */}
-                    <div className="space-y-10 text-white lg:pt-8">
+                    <div className="space-y-10 text-white lg:self-center">
                         <div className="space-y-4">
                             <h3 className="font-display text-h3 font-semibold">
                                 {t('directTitle')}

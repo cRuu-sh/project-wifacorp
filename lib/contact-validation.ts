@@ -67,5 +67,3 @@ export function validateContact(input: Partial<Record<ContactField, unknown>>): 
   return { data, errors }
 }
 
-/** Ubah nomor tampilan ("+62 21 797 5311") menjadi href tel:. */
-export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`

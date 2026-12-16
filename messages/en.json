@@ -22,7 +22,6 @@
     "closeMenu": "Close menu",
     "language": "Select language",
     "getInTouch": "Get in Touch",
-    "phone": "Phone",
     "email": "Email",
     "panel": {
       "about": {
@@ -226,11 +225,9 @@
     "emailLabel": "Email Address",
     "messageLabel": "Your Message",
     "submit": "Send Message",
-    "address": "Jl. Fatmawati, No. 60A, Pangkalpinang City, Bangka Belitung Islands Province",
-    "email": "nusantara@wifacorp.com",
-    "phone": "+62 21 797 5311",
+    "address": "Fatmawati St. No. 60A, Pangkalpinang City, Bangka Belitung Islands, Indonesia",
+    "email": "help@wifacorp.com",
     "infoAddress": "Address",
-    "infoPhone": "Phone",
     "infoEmail": "Email",
     "sending": "Sending...",
     "success": "Message sent. We will get back to you shortly.",

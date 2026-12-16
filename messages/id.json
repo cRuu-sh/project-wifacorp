@@ -22,7 +22,6 @@
     "closeMenu": "Tutup menu",
     "language": "Pilih bahasa",
     "getInTouch": "Hubungi Kami",
-    "phone": "Telepon",
     "email": "Email",
     "panel": {
       "about": {
@@ -226,11 +225,9 @@
     "emailLabel": "Alamat Email",
     "messageLabel": "Pesan Anda",
     "submit": "Kirim Pesan",
-    "address": "Jl. Fatmawati, No. 60A, Kota Pangkalpinang, Prov. Kep. Bangka Belitung",
-    "email": "nusantara@wifacorp.com",
-    "phone": "+62 21 797 5311",
+    "address": "Jl. Fatmawati, No. 60A, Kota Pangkalpinang, Prov. Kep. Bangka Belitung, Indonesia",
+    "email": "help@wifacorp.com",
     "infoAddress": "Alamat",
-    "infoPhone": "Telepon",
     "infoEmail": "Email",
     "sending": "Mengirim...",
     "success": "Pesan terkirim. Kami akan segera menghubungi Anda.",
