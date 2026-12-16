@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import idMessages from '@/messages/id.json'
 import enMessages from '@/messages/en.json'
 import { FOUNDED_YEAR } from '@/lib/company'
-import { firstYear } from '@/data/works'
 import { getSiteUrl } from '@/lib/site'
 
 export const DEFAULT_LOCALE = 'id'
@@ -42,7 +41,7 @@ export function pageMeta(page: PageKey, locale: Locale = DEFAULT_LOCALE): { titl
         case 'partners':
             return { title: `${m.Partners.title} ${m.Partners.titleHighlight}`, description: m.Meta.partners }
         case 'work':
-            return { title: m.Work.heroTitle, description: fill(m.Work.heroSubtitle, { since: firstYear }) }
+            return { title: m.Work.heroTitle, description: m.Work.heroSubtitle }
     }
 }
 

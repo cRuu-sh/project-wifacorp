@@ -79,12 +79,21 @@ export const workCategories: WorkCategory[] = [
   },
 ]
 
-const allItems = workCategories.flatMap((c) => c.items)
+/** Jumlah maksimal pekerjaan di Work Overview (grid 3 kolom x 4 baris). */
+export const MAX_RECENT_WORKS = 12
 
-/** Total paket pekerjaan di sumber. */
-export const totalPackages = allItems.reduce((sum, w) => sum + w.packages, 0)
+/**
+ * Urutan terbaru ke terlama: tahun akhir menurun, tahun awal menurun,
+ * jumlah paket menurun, lalu key (stabil, tidak bergantung bahasa).
+ */
+export const compareRecent = (a: WorkItem, b: WorkItem) =>
+  b.years[1] - a.years[1] ||
+  b.years[0] - a.years[0] ||
+  b.packages - a.packages ||
+  a.key.localeCompare(b.key)
 
-/** Tahun paling awal di sumber. */
-export const firstYear = Math.min(...allItems.map((w) => w.years[0]))
+/** Semua pekerjaan tanpa pengelompokan, urut terbaru ke terlama. */
+export const worksByRecency: WorkItem[] = workCategories.flatMap((c) => c.items).sort(compareRecent)
 
-export const formatYears = ([from, to]: [number, number]) => (from === to ? `${from}` : `${from}–${to}`)
+/** Pekerjaan yang tampil di Work Overview. */
+export const recentWorks: WorkItem[] = worksByRecency.slice(0, MAX_RECENT_WORKS)

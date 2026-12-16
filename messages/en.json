@@ -178,18 +178,10 @@
   },
   "Work": {
     "heroTitle": "Our Work",
-    "heroSubtitle": "An overview of our construction, material supply, healthcare facility, and boat rental work since {since}.",
+    "heroSubtitle": "A showcase of our diverse projects, services, and business activities, reflecting our experience and growth",
     "sectionTitle": "Work Overview",
-    "sectionDesc": "{total} work packages, grouped by field.",
+    "sectionDesc": "A selection of our most recent work.",
     "packages": "{count, plural, one {# work package} other {# work packages}}",
-    "locationLabel": "Location",
-    "yearLabel": "Year",
-    "categories": {
-      "construction": "Construction & Renovation",
-      "materials": "Material Supply",
-      "healthcare": "Healthcare Facilities",
-      "marine": "Boat Rental Services"
-    },
     "items": {
       "housing": "Staff Housing & Dormitory Renovation",
       "facilities": "Operational Buildings & Support Facilities",

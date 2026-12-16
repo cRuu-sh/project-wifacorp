@@ -1,24 +1,13 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { CalendarDays, MapPin } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import PartnersSection from '@/components/partners-section'
 import ContactSection from '@/components/contact-section'
 import PageHero from '@/components/page-hero'
 import { accentBarClass, eyebrowClass, sectionTitleClass } from '@/lib/ui'
-import { workCategories, totalPackages, firstYear, formatYears } from '@/data/works'
-
-// Kolom grid per jumlah item: tanpa item yatim di setiap breakpoint.
-const GRID_COLS: Record<number, string> = {
-    1: '',
-    2: 'sm:grid-cols-2',
-    3: 'md:grid-cols-3',
-    4: 'sm:grid-cols-2 lg:grid-cols-4',
-    6: 'sm:grid-cols-2 lg:grid-cols-3',
-}
-const gridCols = (n: number) => GRID_COLS[n] ?? 'sm:grid-cols-2 lg:grid-cols-3'
+import { recentWorks } from '@/data/works'
 
 export default function WorkPage() {
     const t = useTranslations('Work');
@@ -31,12 +20,12 @@ export default function WorkPage() {
 
             <PageHero
                 title={t('heroTitle')}
-                subtitle={t('heroSubtitle', { since: firstYear })}
+                subtitle={t('heroSubtitle')}
                 crumb={tNav('projects')}
                 image={{ src: '/portofolio-2.jpg' }}
             />
 
-            {/* DAFTAR PEKERJAAN */}
+            {/* DAFTAR PEKERJAAN: maksimal 12, urut terbaru ke terlama (data/works.ts) */}
             <section aria-labelledby="work-list-title" className="bg-white py-section md:py-section-lg">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12 md:mb-16">
@@ -45,56 +34,23 @@ export default function WorkPage() {
                         </h2>
                         <div className={`${accentBarClass} mx-auto mt-4`} aria-hidden="true" />
                         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-body">
-                            {t('sectionDesc', { total: totalPackages })}
+                            {t('sectionDesc')}
                         </p>
                     </div>
 
-                    <div className="space-y-16 md:space-y-20">
-                        {workCategories.map((category) => (
-                            <section key={category.key} aria-labelledby={`work-${category.key}`}>
-                                <div className="flex items-center gap-4 mb-8 md:mb-10">
-                                    <div className="h-8 w-1 bg-brand-600 rounded-full" aria-hidden="true"></div>
-                                    <h3
-                                        id={`work-${category.key}`}
-                                        className="font-display text-h3 font-semibold text-ink"
-                                    >
-                                        {t(`categories.${category.key}`)}
-                                    </h3>
-                                </div>
-
-                                <ul className={`grid grid-cols-1 gap-4 md:gap-6 ${gridCols(category.items.length)}`}>
-                                    {category.items.map((item) => (
-                                        <li key={item.key} className="flex h-full flex-col rounded-card border border-line bg-white p-6 md:p-7 shadow-card transition-colors duration-200 hover:border-brand-600">
-                                            <p className={eyebrowClass}>
-                                                {t('packages', { count: item.packages })}
-                                            </p>
-                                            <h4 className="mt-3 font-display text-h4 font-semibold text-ink">
-                                                {t(`items.${item.key}`)}
-                                            </h4>
-                                            <dl className="mt-auto pt-6 space-y-2 text-sm text-body">
-                                                {item.location && (
-                                                    <div className="flex items-start gap-2">
-                                                        <dt>
-                                                            <MapPin size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-                                                            <span className="sr-only">{t('locationLabel')}</span>
-                                                        </dt>
-                                                        <dd>{item.location}</dd>
-                                                    </div>
-                                                )}
-                                                <div className="flex items-start gap-2">
-                                                    <dt>
-                                                        <CalendarDays size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-                                                        <span className="sr-only">{t('yearLabel')}</span>
-                                                    </dt>
-                                                    <dd>{formatYears(item.years)}</dd>
-                                                </div>
-                                            </dl>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
+                    {/* 12 item: 1 / 2 / 3 kolom tanpa item yatim; auto-rows-fr menyeragamkan tinggi kartu antar baris. */}
+                    <ul className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                        {recentWorks.map((item) => (
+                            <li key={item.key} className="flex h-full flex-col rounded-card border border-line bg-white p-6 md:p-7 shadow-card transition-colors duration-200 hover:border-brand-600">
+                                <p className={eyebrowClass}>
+                                    {t('packages', { count: item.packages })}
+                                </p>
+                                <h3 className="mt-3 font-display text-h4 font-semibold text-ink">
+                                    {t(`items.${item.key}`)}
+                                </h3>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
             </section>
 

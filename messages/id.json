@@ -178,18 +178,10 @@
   },
   "Work": {
     "heroTitle": "Pekerjaan Kami",
-    "heroSubtitle": "Ringkasan pekerjaan konstruksi, pengadaan material, fasilitas kesehatan, dan jasa sewa kapal sejak {since}.",
+    "heroSubtitle": "Ikhtisar perjalanan dan pengalaman kami dalam menangani berbagai proyek serta kegiatan usaha",
     "sectionTitle": "Daftar Pekerjaan",
-    "sectionDesc": "{total} paket pekerjaan, dikelompokkan per bidang.",
+    "sectionDesc": "Pilihan pekerjaan terbaru kami.",
     "packages": "{count} paket pekerjaan",
-    "locationLabel": "Lokasi",
-    "yearLabel": "Tahun",
-    "categories": {
-      "construction": "Konstruksi & Renovasi",
-      "materials": "Pengadaan Material",
-      "healthcare": "Fasilitas Kesehatan",
-      "marine": "Jasa Sewa Kapal"
-    },
     "items": {
       "housing": "Renovasi Rumah Dinas & Asrama Karyawan",
       "facilities": "Pembangunan Gedung & Fasilitas Pendukung Operasional",
