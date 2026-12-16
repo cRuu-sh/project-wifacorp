@@ -8,7 +8,7 @@ import type { NextConfig } from "next";
  *   JSON-LD (type="application/ld+json") adalah blok data, tidak dieksekusi.
  * - Style: CSS /_next/static + atribut style inline (next/image, framer-motion) -> 'unsafe-inline'.
  * - Gambar: /_next/image dan /public; data: untuk placeholder next/image; blob: cadangan.
- * - Video hero: /hero-video.mp4 (poster lewat /_next/image).
+ * - Media: tidak ada video/audio/iframe di situs (hero navy solid sejak R4) -> media-src 'none'.
  * - Font: next/font self-host (/_next/static/media).
  * - fetch: hanya /api/contact. EmailJS dan Google Apps Script dipanggil dari server, bukan browser.
  * - Tidak ada iframe, worker, form action eksternal, atau skrip/CDN pihak ketiga.
@@ -28,7 +28,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "media-src 'self'",
+  "media-src 'none'",
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",
@@ -49,12 +49,12 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: [
       "accelerometer=()",
-      "autoplay=(self)",
+      "autoplay=()",
       "bluetooth=()",
       "camera=()",
       "display-capture=()",
       "encrypted-media=()",
-      "fullscreen=(self)",
+      "fullscreen=()",
       "geolocation=()",
       "gyroscope=()",
       "hid=()",
