@@ -216,11 +216,15 @@ function AboutContent({ tabParam }: { tabParam: string | null }) {
                                                 </div>
                                                 <h3 className="font-display text-h3 font-semibold text-ink">{tAbout('visionMission.visionTitle')}</h3>
                                             </div>
-                                            <ul className="grid flex-1 grid-cols-1 sm:grid-cols-2 gap-3">
+                                            {/* 1 kolom saat kartu Visi berbagi lebar dengan Misi (md+), 2 kolom saat kartu selebar penuh (sm). auto-rows-fr: tinggi poin seragam. */}
+                                            <ul className="grid flex-1 auto-rows-fr grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
                                                 {VISION_ITEMS.map((key, idx) => (
-                                                    <li key={key} className="flex min-h-16 items-center gap-3 rounded-card border border-line bg-white px-4 py-3">
-                                                        <span className="text-sm font-bold text-brand-600" aria-hidden="true">0{idx + 1}</span>
-                                                        <span className="font-display font-semibold text-ink">{tAbout(`visionMission.visionItems.${key}`)}</span>
+                                                    <li key={key} className="flex flex-col gap-2 rounded-card border border-line bg-white px-4 py-3">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className="text-sm font-bold text-brand-600" aria-hidden="true">0{idx + 1}</span>
+                                                            <span className="font-display font-semibold text-ink">{tAbout(`visionMission.visionItems.${key}`)}</span>
+                                                        </div>
+                                                        <p className="text-sm leading-relaxed text-body">{tAbout(`visionMission.visionDesc.${key}`)}</p>
                                                     </li>
                                                 ))}
                                             </ul>
