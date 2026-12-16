@@ -108,3 +108,18 @@
     }
   }
 }
+
+/*
+ * Logo mitra membesar halus saat kartu (.group) di-hover. Satu utility untuk semua logo mitra.
+ * Hanya di perangkat dengan hover nyata dan tanpa permintaan gerak dikurangi.
+ * Pakai transform scale: tata letak tidak bergeser; ruang padding kartu menampung pembesaran.
+ */
+@utility logo-hover-zoom {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: scale 200ms var(--ease-out);
+
+    :where(.group):hover & {
+      scale: 1.08;
+    }
+  }
+}

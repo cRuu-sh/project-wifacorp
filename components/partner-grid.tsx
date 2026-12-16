@@ -52,7 +52,7 @@ export default function PartnerGrid({ partners }: { partners: Partner[] }) {
             {partners.map((p) => (
                 <li key={p.id} className={`${itemWidth} shrink-0`}>
                     <div className="group flex aspect-[3/2] items-center justify-center rounded-card border border-line bg-white p-4 transition-shadow duration-300 hover:shadow-card md:p-5">
-                        <div className="relative h-full w-full">
+                        <div className="logo-hover-zoom relative h-full w-full">
                             <Image
                                 src={p.logo}
                                 alt={p.name ?? t('logoAlt')}
