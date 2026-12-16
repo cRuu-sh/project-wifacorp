@@ -322,7 +322,7 @@ export default function Navbar() {
                             data-nav-group="logo"
                             className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
                         >
-                            <Image src="/logo_wifa.png" alt="" width={44} height={44} priority className="h-10 w-10 md:h-11 md:w-11" />
+                            <Image src="/logo-wifacorp.svg" alt="" width={44} height={44} priority className="h-10 w-10 md:h-11 md:w-11" />
                             <span className={`font-display text-lg font-bold tracking-tight transition-colors md:text-xl ${solid ? 'text-ink' : 'text-white'}`}>
                                 WIFACORP
                             </span>
@@ -475,7 +475,7 @@ export default function Navbar() {
                     >
                         <div className="flex h-(--nav-height) shrink-0 items-center justify-between border-b border-white/10 px-5 md:px-8">
                             <Link href="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-brand-600">
-                                <Image src="/logo_wifa.png" alt="" width={40} height={40} className="h-10 w-10" />
+                                <Image src="/logo-wifacorp.svg" alt="" width={40} height={40} className="h-10 w-10" />
                                 <span className="font-display text-lg font-bold tracking-tight">WIFACORP</span>
                             </Link>
                             <button

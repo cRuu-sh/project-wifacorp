@@ -6,7 +6,7 @@ import { absoluteUrl } from '@/lib/site'
 /** JSON-LD Organization. Email dari messages Contact, alamat terstruktur dari lib/company. */
 export default function OrganizationJsonLd() {
     const url = absoluteUrl('/')
-    const logo = absoluteUrl('/logo_wifa.png')
+    const logo = absoluteUrl('/logo-wifacorp.svg')
     const data = {
         '@context': 'https://schema.org',
         '@type': 'Organization',

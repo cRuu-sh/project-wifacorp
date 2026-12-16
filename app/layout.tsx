@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     applicationName: SITE_NAME,
     robots: { index: true, follow: true },
     icons: {
-        icon: [{ url: '/wifa_icon.png', type: 'image/png' }],
-        apple: [{ url: '/wifa_icon.png' }],
+        icon: [{ url: '/logo-wifacorp.svg', type: 'image/svg+xml' }],
+        apple: [{ url: '/logo-wifacorp-180.png', sizes: '180x180', type: 'image/png' }],
     },
 }
 

@@ -51,7 +51,7 @@ export const documentTitle = (page: PageKey, locale: Locale) => {
     return title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
 }
 
-const OG_IMAGE = { url: '/logo_wifa.png', width: 1080, height: 1080, alt: SITE_NAME }
+const OG_IMAGE = { url: '/og-wifacorp.png', width: 1080, height: 1080, alt: SITE_NAME }
 
 /** Metadata lengkap satu halaman (locale default: bahasa yang dirender server). */
 export function buildMetadata(page: PageKey): Metadata {
