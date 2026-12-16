@@ -54,8 +54,6 @@ export default function Home() {
         variant="home"
         title={tHero('title')}
         subtitle={tHero('subtitle')}
-        image={{ src: '/konstruksi.jpg' }}
-        videoSrc="/hero-video.mp4"
       />
 
       {/* ABOUT SECTION */}

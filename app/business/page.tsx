@@ -55,7 +55,6 @@ function BusinessContent({ typeParam }: { typeParam: string | null }) {
                     title={tBusiness('title')}
                     subtitle={tBusiness('subtitle')}
                     crumb={tNav('business')}
-                    image={{ src: '/bg_bisnis.png' }}
                     overlap
                 />
 

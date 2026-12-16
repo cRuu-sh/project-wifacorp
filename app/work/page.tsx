@@ -22,7 +22,6 @@ export default function WorkPage() {
                 title={t('heroTitle')}
                 subtitle={t('heroSubtitle')}
                 crumb={tNav('projects')}
-                image={{ src: '/portofolio-2.jpg' }}
             />
 
             {/* DAFTAR PEKERJAAN: maksimal 12, urut terbaru ke terlama (data/works.ts) */}

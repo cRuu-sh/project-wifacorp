@@ -111,7 +111,6 @@ function AboutContent({ tabParam }: { tabParam: string | null }) {
                     title={tAbout('title')}
                     subtitle={tAbout('subtitle')}
                     crumb={tNav('about')}
-                    image={{ src: '/about_bg.png' }}
                     overlap
                 />
 
