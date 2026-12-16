@@ -16,6 +16,15 @@ type BusinessTabId = (typeof BUSINESS_TAB_IDS)[number]
 const isBusinessTabId = (v: string | null): v is BusinessTabId =>
     v !== null && (BUSINESS_TAB_IDS as readonly string[]).includes(v)
 
+/** Panel tab: semua dirender di sel grid yang sama; panel tidak aktif tidak terlihat dan tidak bisa difokus. */
+function TabPanel({ active, children }: { active: boolean; children: React.ReactNode }) {
+    return (
+        <div className={`col-start-1 row-start-1 ${active ? '' : 'invisible'}`} inert={!active}>
+            {children}
+        </div>
+    )
+}
+
 function BusinessContent({ typeParam }: { typeParam: string | null }) {
     const [activeTab, setActiveTab] = useState<BusinessTabId>('konstruksi')
     const tBusiness = useTranslations('Business')
@@ -73,10 +82,11 @@ function BusinessContent({ typeParam }: { typeParam: string | null }) {
                         </div>
 
                         {/* TAB CONTENT AREA */}
-                        <div className="min-h-[450px] transition-all duration-500">
+                        {/* Semua panel ditumpuk di satu sel grid: tinggi area = panel tertinggi, jadi halaman tidak melompat saat ganti tab. */}
+                        <div className="grid">
 
                             {/* 1. KONSTRUKSI */}
-                            {activeTab === 'konstruksi' && (
+                            <TabPanel active={activeTab === 'konstruksi'}>
                                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                                         <div className="space-y-6">
@@ -109,10 +119,10 @@ function BusinessContent({ typeParam }: { typeParam: string | null }) {
                                         </div>
                                     </div>
                                 </div>
-                            )}
+                            </TabPanel>
 
                             {/* 2. AGROBISNIS */}
-                            {activeTab === 'agrobisnis' && (
+                            <TabPanel active={activeTab === 'agrobisnis'}>
                                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                                         <div className="relative h-[320px] md:h-[400px] rounded-card overflow-hidden bg-surface order-last md:order-first">
@@ -142,55 +152,78 @@ function BusinessContent({ typeParam }: { typeParam: string | null }) {
                                         </div>
                                     </div>
                                 </div>
-                            )}
+                            </TabPanel>
 
-                            {/* 3. MATERIAL SUPPLIER */}
-                            {activeTab === 'perdagangan' && (
-                                <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 text-center">
-                                    <h2 className="font-display text-h2 font-bold text-ink mb-8">
-                                        {tBusiness('units.trading.heading')}
-                                    </h2>
-                                    <div className="max-w-4xl mx-auto bg-surface p-6 md:p-12 rounded-card border border-line">
-                                        <p className="font-display text-h3 font-medium text-ink mb-8">
-                                            &ldquo;{tBusiness('units.trading.quote')}&rdquo;
-                                        </p>
-                                        <div className="flex flex-wrap justify-center gap-3">
-                                            {[tBusiness('units.trading.tag1'), tBusiness('units.trading.tag2'), tBusiness('units.trading.tag3'), tBusiness('units.trading.tag4')]
-                                                .map((tag, i) => (
-                                                    <span key={i} className="px-4 py-2 bg-white rounded-control text-ink font-semibold text-sm border border-line">
-                                                        #{tag}
-                                                    </span>
-                                                ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* 4. KESEHATAN */}
-                            {activeTab === 'kesehatan' && (
+                            {/* 3. MATERIAL SUPPLIER (pola tab Konstruksi) */}
+                            <TabPanel active={activeTab === 'perdagangan'}>
                                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-                                    <div className="max-w-4xl mx-auto text-center space-y-8">
-                                        <h2 className="font-display text-h2 font-bold text-ink">
-                                            {tBusiness.rich('units.healthcare.heading', { brand: (chunks) => <span className="text-brand-600">{chunks}</span> })}
-                                        </h2>
-                                        <p className="text-body leading-relaxed text-lg">
-                                            {tBusiness('units.healthcare.body')}
-                                        </p>
-                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                                            {[
-                                                { title: tBusiness('units.healthcare.box1Title'), desc: tBusiness('units.healthcare.box1Desc') },
-                                                { title: tBusiness('units.healthcare.box2Title'), desc: tBusiness('units.healthcare.box2Desc') },
-                                                { title: tBusiness('units.healthcare.box3Title'), desc: tBusiness('units.healthcare.box3Desc') },
-                                            ].map((box, i) => (
-                                                <div key={i} className="h-full p-6 md:p-8 bg-white border border-line border-t-4 border-t-brand-600 shadow-card rounded-card text-left">
-                                                    <h3 className="font-display text-h4 font-semibold text-ink mb-2">{box.title}</h3>
-                                                    <p className="text-sm leading-relaxed text-body">{box.desc}</p>
-                                                </div>
-                                            ))}
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                                        <div className="space-y-6">
+                                            <h2 className="font-display text-h2 font-bold text-ink">
+                                                {tBusiness('units.trading.heading')}
+                                            </h2>
+                                            <p className="text-body leading-relaxed text-lg">
+                                                {tBusiness.rich('units.trading.body', { brand: (chunks) => <span className="text-brand-600 font-bold">{chunks}</span> })}
+                                            </p>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                                                {[tBusiness('units.trading.item1'), tBusiness('units.trading.item2'), tBusiness('units.trading.item3'), tBusiness('units.trading.item4')].
+                                                    map((item, idx) => (
+                                                        <div key={idx} className="flex items-center gap-3 bg-surface p-4 rounded-control border border-line">
+                                                            <div className="w-2 h-2 shrink-0 bg-brand-600 rounded-full" aria-hidden="true"></div>
+                                                            <span className="font-semibold text-ink text-sm">{item}</span>
+                                                        </div>
+                                                    ))}
+                                            </div>
+                                        </div>
+                                        <div className="relative">
+                                            <div className="relative h-[320px] md:h-[400px] rounded-card overflow-hidden bg-surface">
+                                                {/* Sementara: foto kartu home; menunggu foto asli dari klien. */}
+                                                <Image
+                                                    src="/investmen.png"
+                                                    alt={tBusiness('units.trading.imageAlt')}
+                                                    fill
+                                                    sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 100vw"
+                                                    className="object-cover"
+                                                />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            )}
+                            </TabPanel>
+
+                            {/* 4. KESEHATAN (pola tab Agrobisnis) */}
+                            <TabPanel active={activeTab === 'kesehatan'}>
+                                <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                                        <div className="relative h-[320px] md:h-[400px] rounded-card overflow-hidden bg-surface order-last md:order-first">
+                                            {/* Sementara: foto kartu home; menunggu foto asli dari klien. */}
+                                            <Image
+                                                src="/rumah_sakit.png"
+                                                alt={tBusiness('units.healthcare.imageAlt')}
+                                                fill
+                                                sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 100vw"
+                                                className="object-cover"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 to-transparent flex items-end p-6 md:p-8">
+                                                <p className="font-display text-white font-semibold text-h4">{tBusiness('units.healthcare.imageCaption')}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="space-y-6">
+                                            <h2 className="font-display text-h2 font-bold text-ink">
+                                                {tBusiness('units.healthcare.heading')}
+                                            </h2>
+                                            <p className="text-body leading-relaxed text-lg">
+                                                {tBusiness.rich('units.healthcare.body', { brand: (chunks) => <span className="text-brand-600 font-bold">{chunks}</span> })}
+                                            </p>
+                                            <div className="bg-navy-950 p-6 md:p-8 rounded-card text-white">
+                                                <p className="text-brand-400 text-xs font-semibold uppercase tracking-[0.14em] mb-2">{tBusiness('units.healthcare.coreFocusLabel')}</p>
+                                                <p className="text-white/80">{tBusiness('units.healthcare.coreFocus')}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </TabPanel>
 
                         </div>
                     </div>

@@ -148,24 +148,23 @@
       "trading": {
         "title": "Material Supplier",
         "desc": "Menyediakan berbagai material berkualitas untuk memenuhi kebutuhan proyek secara luas.",
-        "heading": "General Trading & Supply",
-        "quote": "Menyediakan akses material berkualitas tinggi dan solusi pengadaan barang yang efisien untuk mendukung skala bisnis nasional.",
-        "tag1": "Material Alam",
-        "tag2": "Alat Teknik",
-        "tag3": "Suku Cadang",
-        "tag4": "Logistik"
+        "heading": "Perdagangan Umum & Pasokan Material",
+        "body": "Divisi perdagangan <brand>WIFACORP</brand> memasok material konstruksi dan industri untuk proyek pemerintah maupun swasta. Kami mengutamakan sumber yang dapat diandalkan, spesifikasi yang tepat, dan pengiriman tepat waktu agar pekerjaan klien tetap sesuai jadwal.",
+        "item1": "Baja & Material Struktural",
+        "item2": "Pipa & Fitting",
+        "item3": "Peralatan Teknis & Suku Cadang",
+        "item4": "Logistik & Stok Gudang",
+        "imageAlt": "Gedung bertingkat dalam tahap pembangunan"
       },
       "healthcare": {
         "title": "Kesehatan",
         "desc": "Pelayanan kesehatan terpercaya dengan fasilitas modern dan tenaga ahli profesional.",
-        "heading": "PT <brand>WIFA</brand> Medistra Nusantara",
-        "body": "Divisi kesehatan kami berfokus pada penyediaan alat kesehatan dan layanan medis yang kredibel. Kami berkomitmen untuk meningkatkan kualitas hidup masyarakat melalui distribusi produk medis yang standar internasional.",
-        "box1Title": "Alkes",
-        "box1Desc": "Pengadaan Alat Kesehatan Rumah Sakit",
-        "box2Title": "Pharma",
-        "box2Desc": "Distribusi Farmasi & Obat-obatan",
-        "box3Title": "Layanan",
-        "box3Desc": "Konsultasi & Manajemen Fasilitas Medis"
+        "imageCaption": "Dukungan Kesehatan yang Andal",
+        "heading": "Fasilitas Kesehatan & Dukungan Pengadaan Alat Medis",
+        "body": "<brand>WIFACORP</brand> mendukung penyedia layanan kesehatan melalui pengadaan alat kesehatan dan pekerjaan fasilitas kesehatan. Fokus kami adalah pasokan yang dapat diandalkan, mutu pengerjaan yang baik, dan fasilitas yang siap melayani masyarakat.",
+        "coreFocusLabel": "Core Focus:",
+        "coreFocus": "Pengadaan Alat Kesehatan, Pembangunan Gedung Fasilitas Kesehatan, dan Dukungan Fasilitas bagi Penyedia Layanan Kesehatan.",
+        "imageAlt": "Gedung rumah sakit"
       }
     }
   },

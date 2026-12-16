@@ -148,24 +148,23 @@
       "trading": {
         "title": "Material Supplier",
         "desc": "Supplying quality materials to meet diverse project needs at scale.",
-        "heading": "General Trading & Supply",
-        "quote": "Providing access to high-quality materials and efficient procurement solutions to support business at a national scale.",
-        "tag1": "Natural Materials",
-        "tag2": "Technical Equipment",
-        "tag3": "Spare Parts",
-        "tag4": "Logistics"
+        "heading": "General Trading & Material Supply Solutions",
+        "body": "The <brand>WIFACORP</brand> trading division supplies construction and industrial materials for public and private projects. We focus on dependable sourcing, accurate specifications, and timely delivery, so our clients can keep their work on schedule.",
+        "item1": "Steel & Structural Materials",
+        "item2": "Pipes & Fittings",
+        "item3": "Technical Equipment & Spare Parts",
+        "item4": "Logistics & Warehouse Stock",
+        "imageAlt": "Multi-storey building under construction"
       },
       "healthcare": {
         "title": "Healthcare",
         "desc": "Trusted healthcare services with modern facilities and professional experts.",
-        "heading": "PT <brand>WIFA</brand> Medistra Nusantara",
-        "body": "Our healthcare division focuses on providing credible medical equipment and medical services. We are committed to improving quality of life through the distribution of medical products that meet international standards.",
-        "box1Title": "Medical Devices",
-        "box1Desc": "Hospital Equipment Procurement",
-        "box2Title": "Pharma",
-        "box2Desc": "Pharmaceutical & Medicine Distribution",
-        "box3Title": "Services",
-        "box3Desc": "Medical Facility Consulting & Management"
+        "imageCaption": "Reliable Healthcare Support",
+        "heading": "Healthcare Facilities & Medical Supply Support",
+        "body": "<brand>WIFACORP</brand> supports healthcare providers through medical equipment procurement and healthcare facility works. Our focus is dependable supply, quality workmanship, and facilities that are ready to serve their communities.",
+        "coreFocusLabel": "Core Focus:",
+        "coreFocus": "Medical Equipment Procurement, Healthcare Building Construction, and Facility Support for Healthcare Providers.",
+        "imageAlt": "Hospital building"
       }
     }
   },
