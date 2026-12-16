@@ -11,7 +11,7 @@ export default function PartnersSection() {
     const t = useTranslations('Partners')
 
     return (
-        <section id="partner" className="scroll-mt-24 border-t border-line bg-white py-section md:py-section-lg">
+        <section id="partner" className="scroll-mt-(--nav-height) border-t border-line bg-white py-section md:py-section-lg">
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
                 <div className="mb-12 text-center md:mb-16">
                     <h2 className={`mb-4 ${sectionTitleClass}`}>

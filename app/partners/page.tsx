@@ -31,7 +31,7 @@ export default function PartnersPage() {
                         key={category.key}
                         id={category.anchor}
                         aria-labelledby={`${category.anchor}-title`}
-                        className="scroll-mt-28"
+                        className="scroll-mt-[calc(var(--nav-height)+2rem)]"
                     >
                         <div className="flex items-center gap-4 mb-10 md:mb-12">
                             <div className="h-8 w-1 bg-brand-600 rounded-full" aria-hidden="true"></div>

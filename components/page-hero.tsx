@@ -115,7 +115,7 @@ function CompactHero({ title, subtitle, crumb, image, overlap }: PageHeroProps) 
             )}
 
             <div
-                className={`relative z-10 mx-auto max-w-7xl px-4 pt-28 sm:px-6 lg:px-8 lg:pt-40 ${overlap ? 'pb-28 md:pb-40' : 'pb-14 md:pb-20'}`}
+                className={`relative z-10 mx-auto max-w-7xl px-4 pt-[calc(var(--nav-height)+2rem)] sm:px-6 lg:px-8 lg:pt-[calc(var(--nav-height)+2.5rem)] ${overlap ? 'pb-28 md:pb-40' : 'pb-14 md:pb-20'}`}
             >
                 <nav aria-label={tNav('breadcrumb')}>
                     <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">

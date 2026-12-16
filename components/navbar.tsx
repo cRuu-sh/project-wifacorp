@@ -26,6 +26,7 @@ const OPEN_DELAY = 120
 const CLOSE_DELAY = 180
 const DRAWER_ID = 'mobile-nav-drawer'
 const panelId = (key: string) => `nav-panel-${key}`
+const LOCALE_OPTIONS: readonly Locale[] = ['id', 'en']
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 export default function Navbar() {
@@ -277,19 +278,25 @@ export default function Navbar() {
                 : 'text-white',
         ].join(' ')
 
-    const renderLangSwitch = (dark: boolean) => (
-        <div role="group" aria-label={t('language')} className="flex items-center gap-1">
-            {(['id', 'en'] as const).map((lang) => {
+    // Toggle bahasa ringkas (ID | EN) di bar utama. Mengikuti mode bar: putih di atas hero, gelap saat solid.
+    const langSwitch = (
+        <div
+            role="group"
+            aria-label={t('language')}
+            className={`flex items-center gap-0.5 rounded-control border p-0.5 transition-colors ${solid ? 'border-line' : 'border-white/40'}`}
+        >
+            {LOCALE_OPTIONS.map((lang) => {
                 const current = locale === lang
                 return (
                     <button
                         key={lang}
                         type="button"
+                        lang={lang}
                         onClick={() => handleLanguageChange(lang)}
                         aria-pressed={current}
-                        className={`min-w-9 rounded-control px-2 py-1 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-brand-600 ${current
+                        className={`h-10 min-w-10 rounded-control px-2 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-brand-600 ${current
                             ? 'bg-brand-600 text-white'
-                            : dark ? 'text-white/70 hover:text-white' : 'text-body hover:text-brand-600'
+                            : solid ? 'text-body hover:text-brand-600' : 'text-white/80 hover:text-white'
                             }`}
                     >
                         {lang}
@@ -306,33 +313,11 @@ export default function Navbar() {
                 onFocus={onHeaderFocus}
                 className={`fixed inset-x-0 top-0 z-[100] transition-[translate,background-color,box-shadow] duration-300 motion-reduce:transition-none ${hidden ? '-translate-y-full' : ''}`}
             >
-                {/* TOP BAR (desktop) */}
-                <div
-                    inert={isScrolled}
-                    className={`hidden overflow-hidden bg-navy-950 text-white/80 transition-[max-height] duration-300 motion-reduce:transition-none lg:block ${isScrolled ? 'max-h-0' : 'max-h-10'}`}
-                >
-                    <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-8 text-xs">
-                        <div className="flex items-center gap-6">
-                            <a href={telHref(phone)} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
-                                <Phone size={14} aria-hidden="true" />
-                                <span className="sr-only">{t('phone')}: </span>
-                                {phone}
-                            </a>
-                            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
-                                <Mail size={14} aria-hidden="true" />
-                                <span className="sr-only">{t('email')}: </span>
-                                {email}
-                            </a>
-                        </div>
-                        {renderLangSwitch(true)}
-                    </div>
-                </div>
-
                 {/* MAIN BAR */}
                 <div
                     className={`border-b transition-colors duration-300 motion-reduce:transition-none ${solid ? 'border-line bg-white shadow-card' : 'border-white/15 bg-transparent'}`}
                 >
-                    <div className={`mx-auto flex max-w-7xl items-stretch justify-between px-5 transition-[height] duration-300 motion-reduce:transition-none md:px-8 ${isScrolled ? 'h-16' : 'h-20'}`}>
+                    <div className={`mx-auto flex max-w-7xl items-stretch justify-between px-5 transition-[height] duration-300 motion-reduce:transition-none md:px-8 ${isScrolled ? 'h-16' : 'h-(--nav-height)'}`}>
                         {/* LOGO */}
                         <Link
                             href="/"
@@ -453,6 +438,8 @@ export default function Navbar() {
                                 {t('contact')}
                             </Link>
 
+                            {langSwitch}
+
                             <button
                                 ref={hamburgerRef}
                                 type="button"
@@ -488,7 +475,7 @@ export default function Navbar() {
                         transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
                         className="fixed inset-0 z-[120] flex h-[100dvh] flex-col bg-navy-950 text-white lg:hidden"
                     >
-                        <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-5 md:px-8">
+                        <div className="flex h-(--nav-height) shrink-0 items-center justify-between border-b border-white/10 px-5 md:px-8">
                             <Link href="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-brand-600">
                                 <Image src="/logo_wifa.png" alt="" width={40} height={40} className="h-10 w-10" />
                                 <span className="font-display text-lg font-bold tracking-tight">WIFACORP</span>
@@ -604,9 +591,6 @@ export default function Navbar() {
                                     <span className="sr-only">{t('email')}: </span>
                                     {email}
                                 </a>
-                            </div>
-                            <div className="[&_button]:min-h-11 [&_button]:min-w-11">
-                                {renderLangSwitch(true)}
                             </div>
                         </div>
                     </motion.div>

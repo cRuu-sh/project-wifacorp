@@ -98,7 +98,7 @@ export default function ContactSection() {
     return (
         <section
             id="contact"
-            className="scroll-mt-20 bg-navy-950 py-section md:py-section-lg"
+            className="scroll-mt-(--nav-height) bg-navy-950 py-section md:py-section-lg"
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-12 text-center md:mb-16">

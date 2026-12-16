@@ -61,6 +61,11 @@
 }
 
 @layer base {
+  /* Tinggi bar navbar (tanpa top bar). Satu sumber untuk offset hero, scroll-margin anchor, dan header drawer. */
+  :root {
+    --nav-height: 5rem;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
