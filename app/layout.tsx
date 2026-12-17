@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang={DEFAULT_LOCALE} className={`${archivo.variable} ${sourceSans.variable}`}>
+        <html lang={DEFAULT_LOCALE} data-scroll-behavior="smooth" className={`${archivo.variable} ${sourceSans.variable}`}>
             <body className="font-sans antialiased">
                 <OrganizationJsonLd />
                 <Providers>{children}</Providers>
