@@ -16,9 +16,6 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
 export const buttonClass = (variant: ButtonVariant = 'primary', extra = '') =>
     `${BUTTON_BASE} ${BUTTON_VARIANTS[variant]}${extra ? ` ${extra}` : ''}`
 
-/** Label kecil di atas judul section. */
-export const eyebrowClass = 'text-xs font-semibold uppercase tracking-[0.14em] text-brand-600'
-
 /** Heading section (h2) standar. */
 export const sectionTitleClass = 'font-display text-h2 font-bold text-ink'
 
