@@ -6,7 +6,7 @@ import Footer from '@/components/footer'
 import PartnersSection from '@/components/partners-section'
 import ContactSection from '@/components/contact-section'
 import PageHero from '@/components/page-hero'
-import { accentBarClass, eyebrowClass, sectionTitleClass } from '@/lib/ui'
+import { accentBarClass, sectionTitleClass } from '@/lib/ui'
 import { recentWorks } from '@/data/works'
 
 export default function WorkPage() {
@@ -37,14 +37,11 @@ export default function WorkPage() {
                         </p>
                     </div>
 
-                    {/* 12 item: 1 / 2 / 3 kolom tanpa item yatim; auto-rows-fr menyeragamkan tinggi kartu antar baris. */}
+                    {/* 12 item: 1 / 2 / 3 kolom tanpa item yatim; auto-rows-fr menyeragamkan tinggi kartu antar baris (tinggi ikut nama terpanjang, tidak memotong teks); nama rata tengah vertikal. */}
                     <ul className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
                         {recentWorks.map((item) => (
-                            <li key={item.key} className="flex h-full flex-col rounded-card border border-line bg-white p-6 md:p-7 shadow-card transition-colors duration-200 hover:border-brand-600">
-                                <p className={eyebrowClass}>
-                                    {t('packages', { count: item.packages })}
-                                </p>
-                                <h3 className="mt-3 font-display text-h4 font-semibold text-ink">
+                            <li key={item.key} className="flex h-full flex-col justify-center rounded-card border border-line bg-white p-6 md:p-7 shadow-card transition-colors duration-200 hover:border-brand-600">
+                                <h3 className="font-display text-h4 font-semibold text-ink">
                                     {t(`items.${item.key}`)}
                                 </h3>
                             </li>

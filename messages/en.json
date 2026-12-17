@@ -186,7 +186,6 @@
     "heroSubtitle": "A showcase of our diverse projects, services, and business activities, reflecting our experience and growth",
     "sectionTitle": "Work Overview",
     "sectionDesc": "A selection of our most recent work.",
-    "packages": "{count, plural, one {# work package} other {# work packages}}",
     "items": {
       "housing": "Staff Housing & Dormitory Renovation",
       "facilities": "Operational Buildings & Support Facilities",
